@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Archive - AI AI Corner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
+        
+    .site-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #222;
+    }
+    .nav-brand {
+        font-size: 20px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #4c9aff 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link {
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 0;
+        transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link.active { color: #4c9aff; }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #4c9aff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-header p { color: #888; font-size: 18px; }
+        .months { display: flex; flex-direction: column; gap: 16px; }
+        .month-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 24px 30px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.2s;
+        }
+        .month-card:hover {
+            border-color: #4c9aff;
+            transform: translateX(8px);
+        }
+        .month-name { font-size: 22px; font-weight: 600; }
+        .month-count {
+            background: #2a2a3a;
+            color: #4c9aff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+        footer a { color: #4c9aff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+    <nav class="site-nav">
+        <div class="nav-brand">AI AI Corner</div>
+        <div class="nav-links"><a href="../index.html" class="nav-link">Latest News</a><a href="index.html" class="nav-link active">Archive</a><a href="../backlog.html" class="nav-link">Demo Backlog</a></div>
+    </nav>
+        <header class="page-header">
+            <h1>AI News Archive</h1>
+            <p>Curated AI news from the cutting edge</p>
+        </header>
+
+        <div class="months">
+
+            <a href="2026-01.html" class="month-card">
+                <span class="month-name">January 2026</span>
+                <span class="month-count">27 articles</span>
+            </a>
+
+        </div>
+
+        <footer>
+            <p>Total: 27 articles archived</p>
+            <p style="margin-top: 8px;">Powered by <a href="#">AI AI Corner</a></p>
+        </footer>
+    </div>
+</body>
+</html>

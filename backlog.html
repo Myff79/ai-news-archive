@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Backlog - AI Corner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-left .label {
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .header-left h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .header-left .subtitle {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        .btn.primary {
+            background: #4c9aff;
+            border-color: #4c9aff;
+        }
+
+        .btn.primary:hover {
+            background: #3a8aef;
+        }
+
+        .divider {
+            height: 1px;
+            background: #222;
+            margin: 30px 0;
+        }
+
+        /* Status filter tabs */
+        .status-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .status-tab {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #888;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .status-tab:hover, .status-tab.active {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .status-tab.active[data-status="all"] { border-color: #4c9aff; }
+        .status-tab.active[data-status="idea"] { border-color: #f59e0b; color: #f59e0b; }
+        .status-tab.active[data-status="planned"] { border-color: #8b5cf6; color: #8b5cf6; }
+        .status-tab.active[data-status="presented"] { border-color: #10b981; color: #10b981; }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1200px) {
+            .columns { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 700px) {
+            .columns { grid-template-columns: 1fr; }
+        }
+
+        .column {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .column-header {
+            margin-bottom: 20px;
+        }
+
+        .column-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .column-subtitle {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .add-form {
+            background: #0a0a0a;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .add-form input,
+        .add-form textarea,
+        .add-form select {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .add-form input::placeholder,
+        .add-form textarea::placeholder {
+            color: #555;
+        }
+
+        .add-form input:focus,
+        .add-form textarea:focus,
+        .add-form select:focus {
+            outline: none;
+            border-color: #4c9aff;
+        }
+
+        .add-form textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .add-btn {
+            width: 100%;
+            background: #1a3a5c;
+            color: #4c9aff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #1a4a7c;
+        }
+
+        .demo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .demo-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .demo-card:hover {
+            border-color: #444;
+        }
+
+        .demo-card.hidden {
+            display: none;
+        }
+
+        /* Status indicators */
+        .demo-card[data-status="idea"] { border-left: 3px solid #f59e0b; }
+        .demo-card[data-status="planned"] { border-left: 3px solid #8b5cf6; }
+        .demo-card[data-status="presented"] { border-left: 3px solid #10b981; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .status-badge.idea { background: #422006; color: #f59e0b; }
+        .status-badge.planned { background: #2e1065; color: #8b5cf6; }
+        .status-badge.presented { background: #052e16; color: #10b981; }
+
+        .demo-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .demo-description {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .demo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #4c9aff;
+            font-size: 12px;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .demo-link:hover {
+            text-decoration: underline;
+        }
+
+        .demo-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .demo-card:hover .demo-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            background: #333;
+            border: none;
+            color: #888;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: #444;
+            color: #fff;
+        }
+
+        .action-btn.delete:hover {
+            background: #5c1a1a;
+            color: #ff4c4c;
+        }
+
+        .empty-state {
+            color: #444;
+            font-size: 13px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .export-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .export-info {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .export-info strong {
+            color: #fff;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* ================================
+           PRESENTATION MODE
+           ================================ */
+        .presentation-mode {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #000;
+            z-index: 1000;
+            padding: 60px;
+        }
+
+        .presentation-mode.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .presentation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .presentation-nav {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .presentation-nav .btn {
+            padding: 12px 24px;
+        }
+
+        .presentation-counter {
+            color: #888;
+            font-size: 18px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .presentation-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .presentation-category {
+            color: #4c9aff;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .presentation-title {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .presentation-description {
+            font-size: 24px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .presentation-link {
+            color: #4c9aff;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .presentation-link:hover {
+            text-decoration: underline;
+        }
+
+        .presentation-status {
+            margin-top: 40px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .presentation-status.idea { background: #422006; color: #f59e0b; }
+        .presentation-status.planned { background: #2e1065; color: #8b5cf6; }
+        .presentation-status.presented { background: #052e16; color: #10b981; }
+
+        .presentation-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #444;
+            font-size: 14px;
+        }
+
+        /* Status dropdown in card */
+        .status-select {
+            background: #222;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    
+    .site-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #222;
+    }
+    .nav-brand {
+        font-size: 20px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #4c9aff 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link {
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 0;
+        transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link.active { color: #4c9aff; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+    <nav class="site-nav">
+        <div class="nav-brand">AI AI Corner</div>
+        <div class="nav-links"><a href="index.html" class="nav-link">Latest News</a><a href="archive/index.html" class="nav-link">Archive</a><a href="backlog.html" class="nav-link active">Demo Backlog</a></div>
+    </nav>
+        <header class="header">
+            <div class="header-left">
+                <div class="label">AI Corner</div>
+                <h1>Demo Backlog</h1>
+                <p class="subtitle">Organize demo ideas for your presentations</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn" onclick="startPresentation()">
+                    <span>▶</span> Present
+                </button>
+                <button class="btn" onclick="exportData()">Export</button>
+            </div>
+        </header>
+
+        <div class="status-tabs">
+            <button class="status-tab active" data-status="all" onclick="filterByStatus('all')">All</button>
+            <button class="status-tab" data-status="idea" onclick="filterByStatus('idea')">💡 Ideas</button>
+            <button class="status-tab" data-status="planned" onclick="filterByStatus('planned')">📋 Planned</button>
+            <button class="status-tab" data-status="presented" onclick="filterByStatus('presented')">✅ Presented</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="columns">
+            <!-- News & Announcements -->
+            <div class="column" data-category="news">
+                <div class="column-header">
+                    <h2 class="column-title">📰 What's New in AI</h2>
+                    <p class="column-subtitle">Latest announcements & product launches</p>
+                </div>
+                <div class="add-form">
+                    <input type="text" class="demo-title-input" placeholder="Demo title">
+                    <textarea class="demo-desc-input" placeholder="What would you demo? (optional)"></textarea>
+                    <input type="text" class="demo-link-input" placeholder="Link (optional)">
+                    <button class="add-btn" onclick="addDemo('news')">+ Add Demo Idea</button>
+                </div>
+                <div class="demo-list" id="news-list"></div>
+            </div>
+
+            <!-- Tips & Tricks -->
+            <div class="column" data-category="tips">
+                <div class="column-header">
+                    <h2 class="column-title">💡 AI Tips & Tricks</h2>
+                    <p class="column-subtitle">Practical techniques & productivity hacks</p>
+                </div>
+                <div class="add-form">
+                    <input type="text" class="demo-title-input" placeholder="Demo title">
+                    <textarea class="demo-desc-input" placeholder="What would you demo? (optional)"></textarea>
+                    <input type="text" class="demo-link-input" placeholder="Link (optional)">
+                    <button class="add-btn" onclick="addDemo('tips')">+ Add Demo Idea</button>
+                </div>
+                <div class="demo-list" id="tips-list"></div>
+            </div>
+
+            <!-- Cool Tools -->
+            <div class="column" data-category="tools">
+                <div class="column-header">
+                    <h2 class="column-title">🚀 Cool AI Tools</h2>
+                    <p class="column-subtitle">Interesting applications & utilities</p>
+                </div>
+                <div class="add-form">
+                    <input type="text" class="demo-title-input" placeholder="Demo title">
+                    <textarea class="demo-desc-input" placeholder="What would you demo? (optional)"></textarea>
+                    <input type="text" class="demo-link-input" placeholder="Link (optional)">
+                    <button class="add-btn" onclick="addDemo('tools')">+ Add Demo Idea</button>
+                </div>
+                <div class="demo-list" id="tools-list"></div>
+            </div>
+
+            <!-- Real-World Use Cases -->
+            <div class="column" data-category="usecases">
+                <div class="column-header">
+                    <h2 class="column-title">📊 Real-World Use Cases</h2>
+                    <p class="column-subtitle">Enterprise adoption & practical implementations</p>
+                </div>
+                <div class="add-form">
+                    <input type="text" class="demo-title-input" placeholder="Demo title">
+                    <textarea class="demo-desc-input" placeholder="What would you demo? (optional)"></textarea>
+                    <input type="text" class="demo-link-input" placeholder="Link (optional)">
+                    <button class="add-btn" onclick="addDemo('usecases')">+ Add Demo Idea</button>
+                </div>
+                <div class="demo-list" id="usecases-list"></div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <div class="export-info">
+                <strong id="total-count">0</strong> demo ideas
+                (<span id="idea-count">0</span> ideas,
+                <span id="planned-count">0</span> planned,
+                <span id="presented-count">0</span> presented)
+            </div>
+            <div class="export-buttons">
+                <button class="btn" onclick="clearPresented()">Clear Presented</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Presentation Mode -->
+    <div class="presentation-mode" id="presentation-mode">
+        <div class="presentation-header">
+            <button class="btn" onclick="exitPresentation()">✕ Exit</button>
+            <div class="presentation-nav">
+                <button class="btn" onclick="prevSlide()">← Previous</button>
+                <span class="presentation-counter"><span id="current-slide">1</span> / <span id="total-slides">1</span></span>
+                <button class="btn primary" onclick="nextSlide()">Next →</button>
+            </div>
+        </div>
+        <div class="presentation-content" id="presentation-content">
+            <!-- Filled dynamically -->
+        </div>
+        <div class="presentation-hint">Use arrow keys ← → to navigate, ESC to exit</div>
+    </div>
+
+    <script>
+        // Initialize data from localStorage or use defaults
+        let demos = JSON.parse(localStorage.getItem('aiDemoBacklog3')) || {
+            news: [
+                {
+                    id: 1,
+                    title: "Claude for Healthcare Launch",
+                    description: "Demo how Claude can now access health records via HealthEx and Function integrations. Show the secure health data connection flow.",
+                    link: "https://techcrunch.com/2026/01/12/anthropic-announces-claude-for-healthcare-following-openais-chatgpt-health-reveal/",
+                    status: "idea"
+                },
+                {
+                    id: 2,
+                    title: "Gemini 3 Flash - Pro Reasoning at Flash Speed",
+                    description: "Demo Google's new default model with Pro-grade reasoning but Flash-level latency. Compare speed vs quality trade-offs.",
+                    link: "https://blog.google/products/gemini/gemini-3-flash/",
+                    status: "planned"
+                },
+                {
+                    id: 3,
+                    title: "Apple + Google: Gemini Powers Siri",
+                    description: "Discuss the Apple-Google partnership - Gemini as foundation for next-gen Siri. What this means for the AI landscape.",
+                    link: "https://blog.google/technology/ai/",
+                    status: "idea"
+                },
+                {
+                    id: 4,
+                    title: "OpenAI's Audio-First Device",
+                    description: "Preview OpenAI's upcoming audio-first personal device. Silicon Valley's 'war on screens' and what it means for interfaces.",
+                    link: "https://techcrunch.com/2026/01/01/openai-bets-big-on-audio-as-silicon-valley-declares-war-on-screens/",
+                    status: "idea"
+                }
+            ],
+            tips: [
+                {
+                    id: 5,
+                    title: "Using Claude for 25% of Your Tasks",
+                    description: "Share prompting patterns based on Anthropic's finding that 49% of jobs use Claude for a quarter of their work. Show practical examples.",
+                    link: "https://www.anthropic.com/news/the-anthropic-economic-index",
+                    status: "planned"
+                },
+                {
+                    id: 6,
+                    title: "Gemini Personal Intelligence",
+                    description: "Demo how Gemini connects across Gmail, Photos, Search, and YouTube for proactive personalized assistance.",
+                    link: "https://techcrunch.com/2026/01/14/geminis-new-beta-feature-provides-proactive-responses-based-on-your-photos-emails-and-more/",
+                    status: "idea"
+                }
+            ],
+            tools: [
+                {
+                    id: 7,
+                    title: "Pocket TTS - Voice AI on CPU",
+                    description: "Demo Kyutai's 100M-parameter TTS model running at 6x real-time on MacBook Air M4. Show voice cloning from 5 seconds of audio.",
+                    link: "https://kyutai.org/blog/2026-01-13-pocket-tts",
+                    status: "idea"
+                },
+                {
+                    id: 8,
+                    title: "Reachy Mini - Your Office R2D2",
+                    description: "Show the NVIDIA + HuggingFace robot demo from CES 2026. 3,000 units shipped - what can it do?",
+                    link: "https://huggingface.co/blog/nvidia-reachy-mini",
+                    status: "idea"
+                },
+                {
+                    id: 9,
+                    title: "AISA Framework for AI Safety",
+                    description: "Demo HuggingFace's open-source framework for designing and controlling agentic AI systems in production.",
+                    link: "https://huggingface.co/blog/AISA-Framework/why-we-built-aisa",
+                    status: "idea"
+                },
+                {
+                    id: 10,
+                    title: "DeepMind + Boston Dynamics Robots",
+                    description: "Show Gemini Robotics running on Atlas and Spot robots. The future of AI-powered robotics.",
+                    link: "https://finance.yahoo.com/news/google-deepmind-unveils-gemini-ai-173657707.html",
+                    status: "idea"
+                }
+            ],
+            usecases: [
+                {
+                    id: 11,
+                    title: "Anthropic + Allianz Insurance Partnership",
+                    description: "Case study: Claude Code for all Allianz employees + custom AI agents with human-in-the-loop for insurance workflows.",
+                    link: "https://techcrunch.com/2026/01/09/anthropic-adds-allianz-to-growing-list-of-enterprise-wins/",
+                    status: "presented"
+                },
+                {
+                    id: 12,
+                    title: "Sakana AI Wins Programming Contest",
+                    description: "First AI to place 1st in AtCoder contest, beating 804 humans. Demo what autonomous AI agents can now achieve.",
+                    link: "https://sakana.ai/ahc058/",
+                    status: "idea"
+                },
+                {
+                    id: 13,
+                    title: "Perplexity AI Agents Study",
+                    description: "Present findings: 36% of agentic queries are Productivity & Workflow, 21% Learning & Research. What are people using AI agents for?",
+                    link: "https://www.artificialintelligence-news.com/news/perplexity-ai-agents-taking-over-complex-enterprise-tasks/",
+                    status: "planned"
+                },
+                {
+                    id: 14,
+                    title: "MIT: 72% of Teens Use AI Companions",
+                    description: "Discuss MIT's 2026 Breakthrough Technologies list - AI companions and what it means for society.",
+                    link: "https://www.technologyreview.com/2026/01/12/1129982/hyperscale-ai-data-centers-energy-usage-2026-breakthrough-technology/",
+                    status: "idea"
+                }
+            ]
+        };
+
+        let nextId = 15;
+        let currentFilter = 'all';
+        let presentationDemos = [];
+        let currentSlideIndex = 0;
+
+        const categoryNames = {
+            news: "What's New in AI",
+            tips: "AI Tips & Tricks",
+            tools: "Cool AI Tools",
+            usecases: "Real-World Use Cases"
+        };
+
+        function saveData() {
+            localStorage.setItem('aiDemoBacklog3', JSON.stringify(demos));
+            updateCounts();
+        }
+
+        function updateCounts() {
+            let total = 0, ideas = 0, planned = 0, presented = 0;
+
+            Object.values(demos).flat().forEach(demo => {
+                total++;
+                if (demo.status === 'idea') ideas++;
+                else if (demo.status === 'planned') planned++;
+                else if (demo.status === 'presented') presented++;
+            });
+
+            document.getElementById('total-count').textContent = total;
+            document.getElementById('idea-count').textContent = ideas;
+            document.getElementById('planned-count').textContent = planned;
+            document.getElementById('presented-count').textContent = presented;
+        }
+
+        function renderDemos() {
+            ['news', 'tips', 'tools', 'usecases'].forEach(category => {
+                const list = document.getElementById(`${category}-list`);
+                list.innerHTML = '';
+
+                const filteredDemos = demos[category].filter(demo =>
+                    currentFilter === 'all' || demo.status === currentFilter
+                );
+
+                if (filteredDemos.length === 0) {
+                    list.innerHTML = '<div class="empty-state">No demos</div>';
+                    return;
+                }
+
+                filteredDemos.forEach(demo => {
+                    const card = document.createElement('div');
+                    card.className = 'demo-card';
+                    card.dataset.status = demo.status || 'idea';
+                    card.innerHTML = `
+                        <div class="demo-actions">
+                            <button class="action-btn delete" onclick="deleteDemo('${category}', ${demo.id})" title="Delete">×</button>
+                        </div>
+                        <span class="status-badge ${demo.status || 'idea'}">${demo.status || 'idea'}</span>
+                        <div class="demo-title">${escapeHtml(demo.title)}</div>
+                        ${demo.description ? `<div class="demo-description">${escapeHtml(demo.description)}</div>` : ''}
+                        ${demo.link ? `<a href="${escapeHtml(demo.link)}" class="demo-link" target="_blank" onclick="event.stopPropagation()">🔗 ${escapeHtml(demo.link.substring(0, 40))}...</a>` : ''}
+                        <select class="status-select" onchange="updateStatus('${category}', ${demo.id}, this.value)" onclick="event.stopPropagation()">
+                            <option value="idea" ${demo.status === 'idea' ? 'selected' : ''}>💡 Idea</option>
+                            <option value="planned" ${demo.status === 'planned' ? 'selected' : ''}>📋 Planned</option>
+                            <option value="presented" ${demo.status === 'presented' ? 'selected' : ''}>✅ Presented</option>
+                        </select>
+                    `;
+                    list.appendChild(card);
+                });
+            });
+
+            updateCounts();
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            document.querySelectorAll('.status-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.status === status);
+            });
+            renderDemos();
+        }
+
+        function updateStatus(category, id, newStatus) {
+            const demo = demos[category].find(d => d.id === id);
+            if (demo) {
+                demo.status = newStatus;
+                saveData();
+                renderDemos();
+            }
+        }
+
+        function addDemo(category) {
+            const column = document.querySelector(`[data-category="${category}"]`);
+            const titleInput = column.querySelector('.demo-title-input');
+            const descInput = column.querySelector('.demo-desc-input');
+            const linkInput = column.querySelector('.demo-link-input');
+
+            const title = titleInput.value.trim();
+            if (!title) {
+                titleInput.focus();
+                return;
+            }
+
+            demos[category].push({
+                id: nextId++,
+                title: title,
+                description: descInput.value.trim(),
+                link: linkInput.value.trim(),
+                status: 'idea'
+            });
+
+            titleInput.value = '';
+            descInput.value = '';
+            linkInput.value = '';
+
+            saveData();
+            renderDemos();
+        }
+
+        function deleteDemo(category, id) {
+            demos[category] = demos[category].filter(d => d.id !== id);
+            saveData();
+            renderDemos();
+        }
+
+        function clearPresented() {
+            if (confirm('Remove all presented demos?')) {
+                ['news', 'tips', 'tools', 'usecases'].forEach(cat => {
+                    demos[cat] = demos[cat].filter(d => d.status !== 'presented');
+                });
+                saveData();
+                renderDemos();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(demos, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ai-demo-backlog-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // =============================
+        // PRESENTATION MODE
+        // =============================
+
+        function startPresentation() {
+            // Collect all demos that aren't presented yet, or based on filter
+            presentationDemos = [];
+            ['news', 'tips', 'tools', 'usecases'].forEach(category => {
+                demos[category].forEach(demo => {
+                    if (currentFilter === 'all' || demo.status === currentFilter) {
+                        presentationDemos.push({ ...demo, category });
+                    }
+                });
+            });
+
+            if (presentationDemos.length === 0) {
+                alert('No demos to present!');
+                return;
+            }
+
+            currentSlideIndex = 0;
+            document.getElementById('presentation-mode').classList.add('active');
+            document.getElementById('total-slides').textContent = presentationDemos.length;
+            showSlide(0);
+        }
+
+        function exitPresentation() {
+            document.getElementById('presentation-mode').classList.remove('active');
+        }
+
+        function showSlide(index) {
+            if (index < 0 || index >= presentationDemos.length) return;
+
+            currentSlideIndex = index;
+            const demo = presentationDemos[index];
+
+            document.getElementById('current-slide').textContent = index + 1;
+
+            const content = document.getElementById('presentation-content');
+            content.innerHTML = `
+                <div class="presentation-category">${categoryNames[demo.category]}</div>
+                <h1 class="presentation-title">${escapeHtml(demo.title)}</h1>
+                ${demo.description ? `<p class="presentation-description">${escapeHtml(demo.description)}</p>` : ''}
+                ${demo.link ? `<a href="${escapeHtml(demo.link)}" class="presentation-link" target="_blank">🔗 ${escapeHtml(demo.link)}</a>` : ''}
+                <span class="presentation-status ${demo.status}">${demo.status}</span>
+            `;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < presentationDemos.length - 1) {
+                showSlide(currentSlideIndex + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                showSlide(currentSlideIndex - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('presentation-mode').classList.contains('active')) return;
+
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                exitPresentation();
+            }
+        });
+
+        // Allow Enter key to submit in title field
+        document.querySelectorAll('.demo-title-input').forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const category = input.closest('.column').dataset.category;
+                    addDemo(category);
+                }
+            });
+        });
+
+        // Initial render
+        renderDemos();
+    </script>
+</body>
+</html>
