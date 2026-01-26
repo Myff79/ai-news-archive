@@ -1,0 +1,568 @@
+{
+  "metadata": {
+    "created": "2026-01-18",
+    "last_updated": "2026-01-18",
+    "total_shown": 14,
+    "total_selected": 14,
+    "sessions": 1
+  },
+  "sources": {
+    "Anthropic": {
+      "shown": 2,
+      "selected": 2
+    },
+    "OpenAI": {
+      "shown": 3,
+      "selected": 3
+    },
+    "Google": {
+      "shown": 2,
+      "selected": 2
+    },
+    "Google DeepMind": {
+      "shown": 1,
+      "selected": 1
+    },
+    "Kyutai": {
+      "shown": 1,
+      "selected": 1
+    },
+    "Sakana AI": {
+      "shown": 1,
+      "selected": 1
+    },
+    "HuggingFace": {
+      "shown": 2,
+      "selected": 2
+    },
+    "MIT Technology Review": {
+      "shown": 2,
+      "selected": 2
+    }
+  },
+  "topics": {
+    "healthcare": {
+      "shown": 3,
+      "selected": 3
+    },
+    "claude": {
+      "shown": 1,
+      "selected": 1
+    },
+    "anthropic": {
+      "shown": 2,
+      "selected": 2
+    },
+    "enterprise": {
+      "shown": 2,
+      "selected": 2
+    },
+    "partnership": {
+      "shown": 3,
+      "selected": 3
+    },
+    "insurance": {
+      "shown": 1,
+      "selected": 1
+    },
+    "chatgpt": {
+      "shown": 1,
+      "selected": 1
+    },
+    "openai": {
+      "shown": 3,
+      "selected": 3
+    },
+    "api": {
+      "shown": 1,
+      "selected": 1
+    },
+    "voice": {
+      "shown": 2,
+      "selected": 2
+    },
+    "audio": {
+      "shown": 1,
+      "selected": 1
+    },
+    "hardware": {
+      "shown": 2,
+      "selected": 2
+    },
+    "gemini": {
+      "shown": 2,
+      "selected": 2
+    },
+    "models": {
+      "shown": 1,
+      "selected": 1
+    },
+    "google": {
+      "shown": 3,
+      "selected": 3
+    },
+    "apple": {
+      "shown": 1,
+      "selected": 1
+    },
+    "siri": {
+      "shown": 1,
+      "selected": 1
+    },
+    "robotics": {
+      "shown": 2,
+      "selected": 2
+    },
+    "deepmind": {
+      "shown": 1,
+      "selected": 1
+    },
+    "tts": {
+      "shown": 1,
+      "selected": 1
+    },
+    "open-source": {
+      "shown": 2,
+      "selected": 2
+    },
+    "kyutai": {
+      "shown": 1,
+      "selected": 1
+    },
+    "agents": {
+      "shown": 2,
+      "selected": 2
+    },
+    "coding": {
+      "shown": 1,
+      "selected": 1
+    },
+    "competition": {
+      "shown": 1,
+      "selected": 1
+    },
+    "sakana": {
+      "shown": 1,
+      "selected": 1
+    },
+    "nvidia": {
+      "shown": 1,
+      "selected": 1
+    },
+    "huggingface": {
+      "shown": 2,
+      "selected": 2
+    },
+    "safety": {
+      "shown": 1,
+      "selected": 1
+    },
+    "trends": {
+      "shown": 1,
+      "selected": 1
+    },
+    "data-centers": {
+      "shown": 1,
+      "selected": 1
+    },
+    "companions": {
+      "shown": 1,
+      "selected": 1
+    },
+    "mit": {
+      "shown": 2,
+      "selected": 2
+    },
+    "research": {
+      "shown": 1,
+      "selected": 1
+    },
+    "llm": {
+      "shown": 1,
+      "selected": 1
+    },
+    "science": {
+      "shown": 1,
+      "selected": 1
+    }
+  },
+  "tags": {
+    "enterprise": {
+      "shown": 12,
+      "selected": 12
+    },
+    "tool": {
+      "shown": 11,
+      "selected": 11
+    },
+    "case-study": {
+      "shown": 3,
+      "selected": 3
+    },
+    "healthcare": {
+      "shown": 1,
+      "selected": 1
+    },
+    "multimodal": {
+      "shown": 4,
+      "selected": 4
+    },
+    "voice": {
+      "shown": 2,
+      "selected": 2
+    }
+  },
+  "title_keywords": {
+    "anthropic": {
+      "shown": 2,
+      "selected": 2
+    },
+    "launches": {
+      "shown": 3,
+      "selected": 3
+    },
+    "claude": {
+      "shown": 1,
+      "selected": 1
+    },
+    "healthcare": {
+      "shown": 2,
+      "selected": 2
+    },
+    "secure": {
+      "shown": 1,
+      "selected": 1
+    },
+    "health": {
+      "shown": 2,
+      "selected": 2
+    },
+    "record": {
+      "shown": 1,
+      "selected": 1
+    },
+    "access": {
+      "shown": 1,
+      "selected": 1
+    },
+    "partners": {
+      "shown": 3,
+      "selected": 3
+    },
+    "allianz": {
+      "shown": 1,
+      "selected": 1
+    },
+    "bring": {
+      "shown": 1,
+      "selected": 1
+    },
+    "insurance": {
+      "shown": 1,
+      "selected": 1
+    },
+    "industry": {
+      "shown": 1,
+      "selected": 1
+    },
+    "openai": {
+      "shown": 3,
+      "selected": 3
+    },
+    "unveils": {
+      "shown": 1,
+      "selected": 1
+    },
+    "chatgpt": {
+      "shown": 1,
+      "selected": 1
+    },
+    "230": {
+      "shown": 1,
+      "selected": 1
+    },
+    "million": {
+      "shown": 1,
+      "selected": 1
+    },
+    "weekly": {
+      "shown": 1,
+      "selected": 1
+    },
+    "users": {
+      "shown": 1,
+      "selected": 1
+    },
+    "hipaacompliant": {
+      "shown": 1,
+      "selected": 1
+    },
+    "api": {
+      "shown": 1,
+      "selected": 1
+    },
+    "bets": {
+      "shown": 1,
+      "selected": 1
+    },
+    "big": {
+      "shown": 1,
+      "selected": 1
+    },
+    "audio": {
+      "shown": 1,
+      "selected": 1
+    },
+    "personal": {
+      "shown": 1,
+      "selected": 1
+    },
+    "device": {
+      "shown": 1,
+      "selected": 1
+    },
+    "google": {
+      "shown": 2,
+      "selected": 2
+    },
+    "gemini": {
+      "shown": 2,
+      "selected": 2
+    },
+    "flash": {
+      "shown": 2,
+      "selected": 2
+    },
+    "prograde": {
+      "shown": 1,
+      "selected": 1
+    },
+    "reasoning": {
+      "shown": 1,
+      "selected": 1
+    },
+    "speed": {
+      "shown": 1,
+      "selected": 1
+    },
+    "apple": {
+      "shown": 1,
+      "selected": 1
+    },
+    "power": {
+      "shown": 1,
+      "selected": 1
+    },
+    "nextgen": {
+      "shown": 1,
+      "selected": 1
+    },
+    "siri": {
+      "shown": 1,
+      "selected": 1
+    },
+    "deepmind": {
+      "shown": 1,
+      "selected": 1
+    },
+    "boston": {
+      "shown": 1,
+      "selected": 1
+    },
+    "dynamics": {
+      "shown": 1,
+      "selected": 1
+    },
+    "aipowered": {
+      "shown": 1,
+      "selected": 1
+    },
+    "robots": {
+      "shown": 2,
+      "selected": 2
+    },
+    "pocket": {
+      "shown": 1,
+      "selected": 1
+    },
+    "tts": {
+      "shown": 1,
+      "selected": 1
+    },
+    "realtime": {
+      "shown": 1,
+      "selected": 1
+    },
+    "voice": {
+      "shown": 1,
+      "selected": 1
+    },
+    "cpu": {
+      "shown": 1,
+      "selected": 1
+    },
+    "without": {
+      "shown": 1,
+      "selected": 1
+    },
+    "gpu": {
+      "shown": 1,
+      "selected": 1
+    },
+    "sakana": {
+      "shown": 1,
+      "selected": 1
+    },
+    "agent": {
+      "shown": 1,
+      "selected": 1
+    },
+    "wins": {
+      "shown": 1,
+      "selected": 1
+    },
+    "programming": {
+      "shown": 1,
+      "selected": 1
+    },
+    "contest": {
+      "shown": 1,
+      "selected": 1
+    },
+    "place": {
+      "shown": 1,
+      "selected": 1
+    },
+    "1st": {
+      "shown": 1,
+      "selected": 1
+    },
+    "nvidia": {
+      "shown": 1,
+      "selected": 1
+    },
+    "huggingface": {
+      "shown": 1,
+      "selected": 1
+    },
+    "ship": {
+      "shown": 1,
+      "selected": 1
+    },
+    "3000": {
+      "shown": 1,
+      "selected": 1
+    },
+    "reachy": {
+      "shown": 1,
+      "selected": 1
+    },
+    "mini": {
+      "shown": 1,
+      "selected": 1
+    },
+    "aisa": {
+      "shown": 1,
+      "selected": 1
+    },
+    "framework": {
+      "shown": 1,
+      "selected": 1
+    },
+    "open": {
+      "shown": 1,
+      "selected": 1
+    },
+    "source": {
+      "shown": 1,
+      "selected": 1
+    },
+    "safety": {
+      "shown": 1,
+      "selected": 1
+    },
+    "agentic": {
+      "shown": 1,
+      "selected": 1
+    },
+    "breakthrough": {
+      "shown": 1,
+      "selected": 1
+    },
+    "technologies": {
+      "shown": 1,
+      "selected": 1
+    },
+    "2026": {
+      "shown": 1,
+      "selected": 1
+    },
+    "companions": {
+      "shown": 1,
+      "selected": 1
+    },
+    "lead": {
+      "shown": 1,
+      "selected": 1
+    },
+    "list": {
+      "shown": 1,
+      "selected": 1
+    },
+    "scientists": {
+      "shown": 1,
+      "selected": 1
+    },
+    "study": {
+      "shown": 1,
+      "selected": 1
+    },
+    "llms": {
+      "shown": 1,
+      "selected": 1
+    },
+    "like": {
+      "shown": 1,
+      "selected": 1
+    },
+    "living": {
+      "shown": 1,
+      "selected": 1
+    },
+    "things": {
+      "shown": 1,
+      "selected": 1
+    },
+    "alien": {
+      "shown": 1,
+      "selected": 1
+    },
+    "autopsy": {
+      "shown": 1,
+      "selected": 1
+    }
+  },
+  "history": [
+    {
+      "date": "2026-01-18",
+      "shown": 14,
+      "selected": 14,
+      "selected_ids": [
+        "openai-chatgpt-health",
+        "google-boston-dynamics",
+        "anthropic-healthcare",
+        "kyutai-pocket-tts",
+        "openai-audio",
+        "openai-healthcare-api",
+        "sakana-ale-agent",
+        "google-gemini3-flash",
+        "huggingface-aisa",
+        "mit-llm-biology",
+        "mit-breakthrough-2026",
+        "google-apple-siri",
+        "anthropic-allianz",
+        "huggingface-nvidia-reachy"
+      ]
+    }
+  ]
+}

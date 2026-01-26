@@ -1,0 +1,796 @@
+{
+  "metadata": {
+    "created": "2026-01-17",
+    "last_updated": "2026-01-25",
+    "total_articles": 14,
+    "newsletters_generated": 1
+  },
+  "articles": [
+    {
+      "id": "anthropic-healthcare",
+      "title": "Anthropic Launches Claude for Healthcare with Secure Health Record Access",
+      "source": "Anthropic",
+      "date_published": "2026-01-12",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://techcrunch.com/2026/01/12/anthropic-announces-claude-for-healthcare-following-openais-chatgpt-health-reveal/",
+      "tags": [
+        "enterprise",
+        "tool",
+        "case-study",
+        "healthcare"
+      ],
+      "topics": [
+        "healthcare",
+        "claude",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "anthropic-allianz",
+      "title": "Anthropic Partners with Allianz to Bring AI to Insurance Industry",
+      "source": "Anthropic",
+      "date_published": "2026-01-09",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://techcrunch.com/2026/01/09/anthropic-adds-allianz-to-growing-list-of-enterprise-wins/",
+      "tags": [
+        "enterprise",
+        "case-study"
+      ],
+      "topics": [
+        "enterprise",
+        "partnership",
+        "insurance",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "openai-chatgpt-health",
+      "title": "OpenAI Unveils ChatGPT Health for 230 Million Weekly Users",
+      "source": "OpenAI",
+      "date_published": "2026-01-07",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://openai.com/index/introducing-chatgpt-health/",
+      "tags": [
+        "enterprise",
+        "tool"
+      ],
+      "topics": [
+        "healthcare",
+        "chatgpt",
+        "openai"
+      ]
+    },
+    {
+      "id": "openai-healthcare-api",
+      "title": "OpenAI Launches HIPAA-Compliant Healthcare API",
+      "source": "OpenAI",
+      "date_published": "2026-01-09",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://openai.com/news/",
+      "tags": [
+        "enterprise",
+        "tool"
+      ],
+      "topics": [
+        "healthcare",
+        "api",
+        "enterprise",
+        "openai"
+      ]
+    },
+    {
+      "id": "openai-audio",
+      "title": "OpenAI Bets Big on Audio AI for Personal Device",
+      "source": "OpenAI",
+      "date_published": "2026-01-01",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://techcrunch.com/2026/01/01/openai-bets-big-on-audio-as-silicon-valley-declares-war-on-screens/",
+      "tags": [
+        "multimodal",
+        "voice",
+        "tool"
+      ],
+      "topics": [
+        "voice",
+        "audio",
+        "hardware",
+        "openai"
+      ]
+    },
+    {
+      "id": "google-gemini3-flash",
+      "title": "Google Launches Gemini 3 Flash: Pro-Grade Reasoning at Flash Speed",
+      "source": "Google",
+      "date_published": "2026-01-12",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://blog.google/products/gemini/gemini-3-flash/",
+      "tags": [
+        "tool",
+        "enterprise"
+      ],
+      "topics": [
+        "gemini",
+        "models",
+        "google"
+      ]
+    },
+    {
+      "id": "google-apple-siri",
+      "title": "Apple Partners with Google: Gemini to Power Next-Gen Siri",
+      "source": "Google",
+      "date_published": "2026-01-12",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://blog.google/technology/ai/",
+      "tags": [
+        "enterprise",
+        "tool"
+      ],
+      "topics": [
+        "partnership",
+        "apple",
+        "siri",
+        "gemini",
+        "google"
+      ]
+    },
+    {
+      "id": "google-boston-dynamics",
+      "title": "DeepMind Partners with Boston Dynamics for AI-Powered Robots",
+      "source": "Google DeepMind",
+      "date_published": "2026-01-07",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://finance.yahoo.com/news/google-deepmind-unveils-gemini-ai-173657707.html",
+      "tags": [
+        "enterprise",
+        "tool",
+        "multimodal"
+      ],
+      "topics": [
+        "robotics",
+        "deepmind",
+        "partnership",
+        "google"
+      ]
+    },
+    {
+      "id": "kyutai-pocket-tts",
+      "title": "Pocket TTS: Real-Time Voice AI on CPU Without GPU",
+      "source": "Kyutai",
+      "date_published": "2026-01-13",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://kyutai.org/blog/2026-01-13-pocket-tts",
+      "tags": [
+        "tool",
+        "voice",
+        "multimodal"
+      ],
+      "topics": [
+        "voice",
+        "tts",
+        "open-source",
+        "kyutai"
+      ]
+    },
+    {
+      "id": "sakana-ale-agent",
+      "title": "Sakana AI Agent Wins Programming Contest: First AI to Place 1st",
+      "source": "Sakana AI",
+      "date_published": "2026-01-05",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://sakana.ai/ahc058/",
+      "tags": [
+        "tool",
+        "enterprise"
+      ],
+      "topics": [
+        "agents",
+        "coding",
+        "competition",
+        "sakana"
+      ]
+    },
+    {
+      "id": "huggingface-nvidia-reachy",
+      "title": "NVIDIA and HuggingFace Ship 3,000 Reachy Mini Robots",
+      "source": "HuggingFace",
+      "date_published": "2026-01-05",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://huggingface.co/blog/nvidia-reachy-mini",
+      "tags": [
+        "tool",
+        "enterprise",
+        "multimodal"
+      ],
+      "topics": [
+        "robotics",
+        "nvidia",
+        "huggingface",
+        "hardware"
+      ]
+    },
+    {
+      "id": "huggingface-aisa",
+      "title": "AISA Framework: Open Source Safety for Agentic AI",
+      "source": "HuggingFace",
+      "date_published": "2026-01-07",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://huggingface.co/blog/AISA-Framework/why-we-built-aisa",
+      "tags": [
+        "tool",
+        "enterprise"
+      ],
+      "topics": [
+        "safety",
+        "agents",
+        "open-source",
+        "huggingface"
+      ]
+    },
+    {
+      "id": "mit-breakthrough-2026",
+      "title": "10 Breakthrough Technologies 2026: AI Companions Lead the List",
+      "source": "MIT Technology Review",
+      "date_published": "2026-01-12",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://www.technologyreview.com/2026/01/12/1129982/hyperscale-ai-data-centers-energy-usage-2026-breakthrough-technology/",
+      "tags": [
+        "enterprise"
+      ],
+      "topics": [
+        "trends",
+        "data-centers",
+        "companions",
+        "mit"
+      ]
+    },
+    {
+      "id": "mit-llm-biology",
+      "title": "Scientists Study LLMs Like Living Things in 'Alien Autopsy'",
+      "source": "MIT Technology Review",
+      "date_published": "2026-01-12",
+      "date_added": "2026-01-17",
+      "newsletters": [
+        "2026-01-17"
+      ],
+      "url": "https://www.technologyreview.com/2026/01/12/1129782/ai-large-language-models-biology-alien-autopsy/",
+      "tags": [
+        "enterprise",
+        "case-study"
+      ],
+      "topics": [
+        "research",
+        "llm",
+        "science",
+        "mit"
+      ]
+    },
+    {
+      "id": "article-ef11a473",
+      "title": "\u201cDr. Google\u201d had its issues. Can ChatGPT Health do better?",
+      "url": "https://www.technologyreview.com/2026/01/22/1131692/dr-google-had-its-issues-can-chatgpt-health-do-better/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-22",
+      "summary": "For the past two decades, there\u2019s been a clear first step for anyone who starts experiencing new medical symptoms: Look them up online. The practice was so common that it gained the pejorative moniker \u201cDr. Google.\u201d But times are changing, and many medical-information seekers are now using LLMs....",
+      "topics": [
+        "healthcare",
+        "models"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 67,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-651872a0",
+      "title": "The era of agentic chaos and how data will save us",
+      "url": "https://www.technologyreview.com/2026/01/20/1130911/the-era-of-agentic-chaos-and-how-data-will-save-us/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-20",
+      "summary": "AI agents are moving beyond coding assistants and customer service chatbots into the operational core of the enterprise. The ROI is promising, but autonomy without alignment is a recipe for chaos. Business leaders need to lay the essential foundations now. The agent explosion is coming Agents are...",
+      "topics": [
+        "enterprise",
+        "agents",
+        "coding",
+        "safety"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 65,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-a81d7cf6",
+      "title": "AssetOpsBench: Bridging the Gap Between AI Agent Benchmarks and Industrial Reality",
+      "url": "https://huggingface.co/blog/ibm-research/assetopsbench-playground-on-hugging-face",
+      "source": "HuggingFace",
+      "date": "2026-01-21",
+      "summary": "",
+      "topics": [
+        "agents",
+        "research"
+      ],
+      "tags": [
+        "platform"
+      ],
+      "preference_score": 63,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-f2497feb",
+      "title": "The UK government is backing AI that can run its own lab experiments",
+      "url": "https://www.technologyreview.com/2026/01/20/1131462/the-uk-government-is-backing-ai-scientists-that-can-run-their-own-experiments/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-20",
+      "summary": "A number of startups and university teams that are building \u201cAI scientists\u201d to design and run experiments in the lab, including robot biologists and chemists, have just won extra funding from the UK government agency that supports moonshot R&D. The competition, set up by ARIA (the Advanced Research...",
+      "topics": [
+        "robotics",
+        "research"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 62,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-c0152437",
+      "title": "Going beyond pilots with composable and sovereign AI",
+      "url": "https://www.technologyreview.com/2026/01/19/1131422/going-beyond-pilots-with-composable-and-sovereign-ai/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-19",
+      "summary": "Today marks an inflection point for enterprise AI adoption. Despite billions invested in generative AI, only 5% of integrated pilots deliver measurable business value and nearly one in two companies abandons AI initiatives before reaching production. The bottleneck is not the models themselves....",
+      "topics": [
+        "enterprise",
+        "models"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 62,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-63594910",
+      "title": "Differential Transformer V2",
+      "url": "https://huggingface.co/blog/microsoft/diff-attn-v2",
+      "source": "HuggingFace",
+      "date": "2026-01-20",
+      "summary": "",
+      "topics": [],
+      "tags": [
+        "platform"
+      ],
+      "preference_score": 62,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-44310b60",
+      "title": "Voice AI engine and OpenAI partner LiveKit hits $1B valuation",
+      "url": "https://techcrunch.com/2026/01/22/voice-ai-engine-and-openai-partner-livekit-hits-1b-valuation/",
+      "source": "TechCrunch AI",
+      "date": "2026-01-22",
+      "summary": "The five-year-old-startup powers OpenAI\u2019s ChatGPT voice mode and raised a $100 million round led by Index Ventures.",
+      "topics": [
+        "models",
+        "voice"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 60,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-f9214a13",
+      "title": "Yann LeCun\u2019s new venture is a contrarian bet against large language models",
+      "url": "https://www.technologyreview.com/2026/01/22/1131661/yann-lecuns-new-venture-ami-labs/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-22",
+      "summary": "Yann LeCun is a Turing Award recipient and a top AI researcher, but he has long been a contrarian figure in the tech world. He believes that the industry\u2019s current obsession with large language models is wrong-headed and will ultimately fail to solve many pressing problems.\u00a0 Instead, he thinks we...",
+      "topics": [
+        "models",
+        "research"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 60,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-4d1007eb",
+      "title": "Introducing Waypoint-1: Real-time interactive video diffusion from Overworld",
+      "url": "https://huggingface.co/blog/waypoint-1",
+      "source": "HuggingFace",
+      "date": "2026-01-20",
+      "summary": "",
+      "topics": [],
+      "tags": [
+        "platform"
+      ],
+      "preference_score": 60,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-b6feb238",
+      "title": "Everyone wants AI sovereignty. No one can truly have it.",
+      "url": "https://www.technologyreview.com/2026/01/21/1131513/everyone-wants-ai-sovereignty-no-one-can-truly-have-it/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-21",
+      "summary": "Governments plan to pour $1.3 trillion into AI infrastructure by 2030 to invest in \u201csovereign AI,\u201d with the premise being that countries should be in control of their own AI capabilities. The funds include financing for domestic data centers, locally trained models, independent supply chains, and...",
+      "topics": [
+        "models"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 59,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-fd6ec8b9",
+      "title": "America\u2019s coming war over AI regulation",
+      "url": "https://www.technologyreview.com/2026/01/23/1131559/americas-coming-war-over-ai-regulation/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-23",
+      "summary": "MIT Technology Review\u2019s What\u2019s Next series looks across industries, trends, and technologies to give you a first look at the future. You can read the rest of them here. In the final weeks of 2025, the battle over regulating artificial intelligence in the US reached a boiling point. On December 11, after Congress failed twice\u2026",
+      "topics": [
+        "trends"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 59,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-d295f611",
+      "title": "Rethinking AI\u2019s future in an augmented workplace",
+      "url": "https://www.technologyreview.com/2026/01/21/1131366/rethinking-ais-future-in-an-augmented-workplace/",
+      "source": "MIT Technology Review",
+      "date": "2026-01-21",
+      "summary": "There are many paths AI evolution could take. On one end of the spectrum, AI is dismissed as a marginal fad, another bubble fueled by notoriety and misallocated capital. On the other end, it\u2019s cast as a dystopian force, destined to eliminate jobs on a large scale and destabilize economies. Markets oscillate between skepticism and\u2026",
+      "topics": [
+        "trends"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 59,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-5d4e164a",
+      "title": "OpenAI\u00a0is coming for those sweet enterprise dollars in 2026",
+      "url": "https://techcrunch.com/2026/01/22/openai-is-coming-for-those-sweet-enterprise-dollars-in-2026/",
+      "source": "TechCrunch AI",
+      "date": "2026-01-23",
+      "summary": "OpenAI has reportedly appointed Barret Zoph to lead its push into enterprise just a week after Zoph rejoined the company.",
+      "topics": [
+        "enterprise",
+        "trends"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 58,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-21ec4566",
+      "title": "Google begins offering free SAT practice tests powered by Gemini",
+      "url": "https://arstechnica.com/google/2026/01/google-begins-offering-free-sat-practice-tests-powered-by-gemini/",
+      "source": "Ars Technica AI",
+      "date": "2026-01-22",
+      "summary": "Google says more kinds of standardized tests will be added in the future.",
+      "topics": [
+        "models",
+        "trends"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 57,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-2015f74c",
+      "title": "Has Gemini surpassed ChatGPT? We put the AI models to the test.",
+      "url": "https://arstechnica.com/features/2026/01/has-gemini-surpassed-chatgpt-we-put-the-ai-models-to-the-test/",
+      "source": "Ars Technica AI",
+      "date": "2026-01-21",
+      "summary": "Did Apple make the right choice in partnering with Google for Siri's AI features?",
+      "topics": [
+        "models"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 57,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-7fe561ff",
+      "title": "AI-Powered Disinformation Swarms Are Coming for Democracy",
+      "url": "https://www.wired.com/story/ai-powered-disinformation-swarms-are-coming-for-democracy/",
+      "source": "Wired AI",
+      "date": "2026-01-22",
+      "summary": "Advances in artificial intelligence are creating a perfect storm for those seeking to spread disinformation at unprecedented speed and scale. And it\u2019s virtually impossible to detect.",
+      "topics": [],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 52,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-3d2abb09",
+      "title": "Google Nabs Top Talent From AI Voice Startup Hume AI",
+      "url": "https://www.wired.com/story/google-hires-hume-ai-ceo-licensing-deal-gemini/",
+      "source": "Wired AI",
+      "date": "2026-01-22",
+      "summary": "Hume AI\u2019s CEO, Alan Cowen, will join Google DeepMind along with several top engineers as part of a major licensing deal.",
+      "topics": [
+        "voice"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 58,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-72324d49",
+      "title": "How Claude Code Is Reshaping Software\u2014and Anthropic",
+      "url": "https://www.wired.com/story/claude-code-success-anthropic-business-model/",
+      "source": "Wired AI",
+      "date": "2026-01-22",
+      "summary": "WIRED spoke with Boris Cherny, head of Claude Code, about how the viral coding tool is changing the way Anthropic works.",
+      "topics": [
+        "models",
+        "coding"
+      ],
+      "tags": [
+        "media"
+      ],
+      "preference_score": 56,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-17977e90",
+      "title": "Unrolling the Codex agent loop",
+      "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+      "source": "OpenAI",
+      "date": "2026-01-23",
+      "summary": "From OpenAI: Unrolling the Codex agent loop",
+      "topics": [
+        "agents",
+        "coding"
+      ],
+      "tags": [
+        "company"
+      ],
+      "preference_score": 65,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-7fa386e0",
+      "title": "Scaling PostgreSQL to power 800 million ChatGPT users",
+      "url": "https://openai.com/index/scaling-postgresql/",
+      "source": "OpenAI",
+      "date": "2026-01-22",
+      "summary": "From OpenAI: Scaling PostgreSQL to power 800 million ChatGPT users",
+      "topics": [
+        "models"
+      ],
+      "tags": [
+        "company"
+      ],
+      "preference_score": 64,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-6b11fc6d",
+      "title": "Claude's new constitution",
+      "url": "https://www.anthropic.com/news/claude-new-constitution",
+      "source": "Anthropic",
+      "date": "2026-01-22",
+      "summary": "From Anthropic: Claude's new constitution",
+      "topics": [
+        "models"
+      ],
+      "tags": [
+        "company"
+      ],
+      "preference_score": 61,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    },
+    {
+      "id": "article-95c475fd",
+      "title": "Building a community-led future for AI in film with Sundance Institute",
+      "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/sundance-institute-ai-education/",
+      "source": "Google AI Blog",
+      "date": "2026-01-20",
+      "summary": "Illustration of a cinematographer filming with a professional video camera mounted on a tripod, positioned next to a studio light and a film clapboard.",
+      "topics": [
+        "trends"
+      ],
+      "tags": [
+        "company"
+      ],
+      "preference_score": 53,
+      "date_added": "2026-01-25",
+      "newsletters": [
+        "2026-01-25"
+      ]
+    }
+  ],
+  "topics_index": {
+    "healthcare": [
+      "anthropic-healthcare",
+      "openai-chatgpt-health",
+      "openai-healthcare-api"
+    ],
+    "voice": [
+      "openai-audio",
+      "kyutai-pocket-tts"
+    ],
+    "agents": [
+      "sakana-ale-agent",
+      "huggingface-aisa"
+    ],
+    "robotics": [
+      "google-boston-dynamics",
+      "huggingface-nvidia-reachy"
+    ],
+    "partnership": [
+      "anthropic-allianz",
+      "google-apple-siri",
+      "google-boston-dynamics"
+    ],
+    "google": [
+      "google-gemini3-flash",
+      "google-apple-siri",
+      "google-boston-dynamics"
+    ],
+    "openai": [
+      "openai-chatgpt-health",
+      "openai-healthcare-api",
+      "openai-audio"
+    ],
+    "anthropic": [
+      "anthropic-healthcare",
+      "anthropic-allianz"
+    ],
+    "open-source": [
+      "kyutai-pocket-tts",
+      "huggingface-aisa"
+    ]
+  },
+  "newsletters": {
+    "2026-01-17": {
+      "date": "2026-01-17",
+      "article_count": 14,
+      "articles": [
+        "anthropic-healthcare",
+        "anthropic-allianz",
+        "openai-chatgpt-health",
+        "openai-healthcare-api",
+        "openai-audio",
+        "google-gemini3-flash",
+        "google-apple-siri",
+        "google-boston-dynamics",
+        "kyutai-pocket-tts",
+        "sakana-ale-agent",
+        "huggingface-nvidia-reachy",
+        "huggingface-aisa",
+        "mit-breakthrough-2026",
+        "mit-llm-biology"
+      ]
+    }
+  }
+}
