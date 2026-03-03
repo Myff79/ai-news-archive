@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Latest AI News - AI AI Corner</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -159,7 +162,7 @@
             color: #aaa;
             font-size: 14px;
             margin-bottom: 12px;
-            line-height: 1.6;
+            line-height: 1.4;
         }
         .article-tags {
             display: flex;
@@ -179,6 +182,28 @@
         .article-link:hover { text-decoration: underline; }
         .source-section {
             margin-bottom: 50px;
+        }
+        .content-category {
+            margin-bottom: 60px;
+            padding-top: 10px;
+        }
+        .content-category + .content-category {
+            border-top: 1px solid #222;
+            padding-top: 40px;
+        }
+        .category-header {
+            margin: 0 0 24px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .category-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .category-count {
+            color: #888;
+            font-size: 14px;
         }
         .source-header {
             display: flex;
@@ -315,16 +340,16 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        
+        <div class="container">
+            
     <nav class="site-nav">
         <div class="nav-brand">AI AI Corner</div>
-        <div class="nav-links"><a href="index.html" class="nav-link active">Latest News</a><a href="archive/index.html" class="nav-link">Archive</a><a href="backlog.html" class="nav-link">Demo Backlog</a></div>
+        <div class="nav-links"><a href="index.html" class="nav-link active">Latest News</a><a href="archive/index.html" class="nav-link">Archive</a><a href="backlog.html" class="nav-link">Demo Backlog</a><a href="research.html" class="nav-link">Research Papers</a></div>
     </nav>
-        <header class="page-header">
-            <div class="week-badge">Week 5 - January 2026</div>
-            <h1>Latest AI News</h1>
-            <p>January 26, 2026 | Click articles to select for newsletter</p>
+            <header class="page-header">
+                <div class="week-badge">Week 10 - March 2026</div>
+                <h1>Latest AI News</h1>
+                <p>March 03, 2026 | Company updates and AI media coverage</p>
         </header>
 
         <div class="stats">
@@ -333,11 +358,11 @@
                 <div class="stat-label">Selected</div>
             </div>
             <div class="stat">
-                <div class="stat-value" id="pending-count">34</div>
+                <div class="stat-value" id="pending-count">55</div>
                 <div class="stat-label">Available</div>
             </div>
             <div class="stat">
-                <div class="stat-value" id="total-count">34</div>
+                <div class="stat-value" id="total-count">55</div>
                 <div class="stat-label">Total</div>
             </div>
         </div>
@@ -348,135 +373,251 @@
 
         <div class="source-filters">
             <button class="source-btn active" data-source="all">All Sources</button>
-            <button class="source-btn" data-source="Anthropic">Anthropic (2)</button>
-<button class="source-btn" data-source="OpenAI">OpenAI (3)</button>
-<button class="source-btn" data-source="Google DeepMind">Google DeepMind (2)</button>
-<button class="source-btn" data-source="Google AI Blog">Google AI Blog (1)</button>
+            <button class="source-btn" data-source="Anthropic">Anthropic (5)</button>
+<button class="source-btn" data-source="OpenAI">OpenAI (9)</button>
+<button class="source-btn" data-source="Google AI Blog">Google AI Blog (6)</button>
 <button class="source-btn" data-source="TechCrunch AI">TechCrunch AI (15)</button>
-<button class="source-btn" data-source="Wired AI">Wired AI (7)</button>
-<button class="source-btn" data-source="Ars Technica AI">Ars Technica AI (1)</button>
-<button class="source-btn" data-source="VentureBeat AI">VentureBeat AI (3)</button>
+<button class="source-btn" data-source="MIT Technology Review">MIT Technology Review (5)</button>
+<button class="source-btn" data-source="Wired AI">Wired AI (10)</button>
+<button class="source-btn" data-source="Ars Technica AI">Ars Technica AI (3)</button>
+<button class="source-btn" data-source="HuggingFace">HuggingFace (2)</button>
         </div>
 
         <div id="source-sections">
             
+        <section class="content-category" data-category="news">
+            <div class="category-header">
+                <h2 class="category-title">News</h2>
+                <span class="category-count">0 articles</span>
+            </div>
+            
         <div class="source-section" data-source="Anthropic">
             <div class="source-header">
                 <h2 class="source-title">Anthropic</h2>
-                <span class="source-count">2 articles</span>
+                <span class="source-count">5 articles</span>
                 <button class="select-all-btn" onclick="selectAllFromSource('Anthropic')">Select All</button>
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-5868a9f1" data-source="Anthropic" data-tags="">
+                <div class="article-card" data-id="article-87dacd36" data-source="Anthropic" data-tags="models">
                     <div class="card-header">
-                        <span class="article-date">2026-01-21</span>
-                        <span class="score-badge high">61%</span>
+                        <span class="article-date">2026-02-25</span>
+                        <span class="score-badge high">62%</span>
                     </div>
-                    <h3 class="article-title">Anthropic and Teach For All launch global AI training initiative for educators</h3>
-                    <p class="article-summary">From Anthropic: Anthropic and Teach For All launch global AI training initiative for educators</p>
-                    <div class="article-tags"></div>
-                    <a href="https://www.anthropic.com/news/anthropic-teach-for-all" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Anthropic acquires Vercept to advance Claude's computer use capabilities</h3>
+                    <p class="article-summary">Anthropic acquires Vercept to advance Claude's computer use capabilities. In plain English: this is about models in AI.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://www.anthropic.com/news/acquires-vercept" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-0894ef05" data-source="Anthropic" data-tags="">
+                <div class="article-card" data-id="article-2baca789" data-source="Anthropic" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-21</span>
+                        <span class="article-date">2026-02-24</span>
+                        <span class="score-badge medium">59%</span>
+                    </div>
+                    <h3 class="article-title">Anthropic’s Responsible Scaling : Version 3.0</h3>
+                    <p class="article-summary">Anthropic’s Responsible Scaling : Version 3.0. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.anthropic.com/news/responsible-scaling-policy-v3" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-67e4c3ab" data-source="Anthropic" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-23</span>
+                        <span class="score-badge medium">59%</span>
+                    </div>
+                    <h3 class="article-title">Detecting and preventing distillation attacks</h3>
+                    <p class="article-summary">Detecting and preventing distillation attacks. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-f35cde03" data-source="Anthropic" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
                         <span class="score-badge medium">58%</span>
                     </div>
-                    <h3 class="article-title">Mariano-Florentino Cuéllar appointed to Anthropic’s Long-Term Benefit Trust</h3>
-                    <p class="article-summary">From Anthropic: Mariano-Florentino Cuéllar appointed to Anthropic’s Long-Term Benefit Trust</p>
+                    <h3 class="article-title">Statement on the comments from Secretary of War Pete HegsethAnthropic's response to the Secretary of War and advice to customers.</h3>
+                    <p class="article-summary">Statement on the comments from Secretary of War Pete Hegseth Anthropic's response to the Secretary of War and advice to customers. In plain English: this is a fresh AI update.</p>
                     <div class="article-tags"></div>
-                    <a href="https://www.anthropic.com/news/mariano-florentino-long-term-benefit-trust" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://www.anthropic.com/news/statement-comments-secretary-war" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-5f447d34" data-source="Anthropic" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">58%</span>
+                    </div>
+                    <h3 class="article-title">Statement from Dario Amodei on our discussions with the Department of WarA statement from our CEO on national security uses of AI.</h3>
+                    <p class="article-summary">Statement from Dario Amodei on our discussions with the Department of War A statement from our CEO on national security uses of AI. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.anthropic.com/news/statement-department-of-war" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
         <div class="source-section" data-source="OpenAI">
             <div class="source-header">
                 <h2 class="source-title">OpenAI</h2>
-                <span class="source-count">3 articles</span>
+                <span class="source-count">9 articles</span>
                 <button class="select-all-btn" onclick="selectAllFromSource('OpenAI')">Select All</button>
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-775af61f" data-source="OpenAI" data-tags="enterprise">
+                <div class="article-card" data-id="article-76d7f3f4" data-source="OpenAI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-18</span>
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge high">64%</span>
+                    </div>
+                    <h3 class="article-title">Scaling AI for everyone</h3>
+                    <p class="article-summary">Scaling AI for everyone. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://openai.com/index/scaling-ai-for-everyone/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-8c94017c" data-source="OpenAI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge high">64%</span>
+                    </div>
+                    <h3 class="article-title">Joint Statement from OpenAI and Microsoft</h3>
+                    <p class="article-summary">Joint Statement from Open AI and Microsoft. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://openai.com/index/continuing-microsoft-partnership/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-a32c3620" data-source="OpenAI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
                         <span class="score-badge high">63%</span>
                     </div>
-                    <h3 class="article-title">A business that scales with the value of intelligence</h3>
-                    <p class="article-summary">From OpenAI: A business that scales with the value of intelligence</p>
-                    <div class="article-tags"><span class="tag">enterprise</span></div>
-                    <a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">OpenAI and Amazon announce strategic partnership</h3>
+                    <p class="article-summary">Open AI and Amazon announce strategic partnership. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://openai.com/index/amazon-partnership/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-ef860bbe" data-source="OpenAI" data-tags="trends">
+                <div class="article-card" data-id="article-a8373315" data-source="OpenAI" data-tags="healthcare">
                     <div class="card-header">
-                        <span class="article-date">2026-01-20</span>
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge high">63%</span>
+                    </div>
+                    <h3 class="article-title">An update on our mental health-related work</h3>
+                    <p class="article-summary">An update on our mental health-related work. In plain English: this is about healthcare in AI.</p>
+                    <div class="article-tags"><span class="tag">Healthcare</span></div>
+                    <a href="https://openai.com/index/update-on-mental-health-related-work/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-2aaa8319" data-source="OpenAI" data-tags="agents">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
                         <span class="score-badge high">62%</span>
                     </div>
-                    <h3 class="article-title">Our approach to age prediction</h3>
-                    <p class="article-summary">From OpenAI: Our approach to age prediction</p>
-                    <div class="article-tags"><span class="tag">trends</span></div>
-                    <a href="https://openai.com/index/our-approach-to-age-prediction/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Introducing the Stateful Runtime Environment for Agents in Amazon Bedrock</h3>
+                    <p class="article-summary">Introducing the Stateful Runtime Environment for Agents in Amazon Bedrock. In plain English: this is about agents in AI.</p>
+                    <div class="article-tags"><span class="tag">Agents</span></div>
+                    <a href="https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-0c5cb030" data-source="OpenAI" data-tags="">
+                <div class="article-card" data-id="article-76f2c42d" data-source="OpenAI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-21</span>
+                        <span class="article-date">2026-02-28</span>
                         <span class="score-badge high">61%</span>
                     </div>
-                    <h3 class="article-title">Introducing OpenAI’s Education for Countries</h3>
-                    <p class="article-summary">From OpenAI: Introducing OpenAI’s Education for Countries</p>
+                    <h3 class="article-title">Our agreement with the Department of War</h3>
+                    <p class="article-summary">Our agreement with the Department of War. In plain English: this is a fresh AI update.</p>
                     <div class="article-tags"></div>
-                    <a href="https://openai.com/index/edu-for-countries/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://openai.com/index/our-agreement-with-the-department-of-war/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-            </div>
-        </div>
-        <div class="source-section" data-source="Google DeepMind">
-            <div class="source-header">
-                <h2 class="source-title">Google DeepMind</h2>
-                <span class="source-count">2 articles</span>
-                <button class="select-all-btn" onclick="selectAllFromSource('Google DeepMind')">Select All</button>
-            </div>
-            <div class="articles">
-                
-                <div class="article-card" data-id="article-b2a0347c" data-source="Google DeepMind" data-tags="models,safety">
+                <div class="article-card" data-id="article-510a58ac" data-source="OpenAI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-26</span>
-                        <span class="score-badge high">60%</span>
+                        <span class="article-date">2026-02-25</span>
+                        <span class="score-badge high">61%</span>
                     </div>
-                    <h3 class="article-title">Gemma Scope 2: helping the AI safety community deepen understanding of complex language model behavior</h3>
-                    <p class="article-summary">Research from DeepMind: Gemma Scope 2: helping the AI safety community deepen understanding of complex language model behavior</p>
-                    <div class="article-tags"><span class="tag">models</span><span class="tag">safety</span></div>
-                    <a href="https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
-                </div>
-                <div class="article-card" data-id="article-7dcc7a78" data-source="Google DeepMind" data-tags="">
-                    <div class="card-header">
-                        <span class="article-date">2026-01-26</span>
-                        <span class="score-badge medium">55%</span>
-                    </div>
-                    <h3 class="article-title">D4RT: Teaching AI to see the world in four dimensions</h3>
-                    <p class="article-summary">Research from DeepMind: D4RT: Teaching AI to see the world in four dimensions</p>
+                    <h3 class="article-title">Disrupting malicious uses of AISecurity</h3>
+                    <p class="article-summary">Disrupting malicious uses of AISecurity. In plain English: this is a fresh AI update.</p>
                     <div class="article-tags"></div>
-                    <a href="https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://openai.com/index/disrupting-malicious-ai-uses/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-18d64ced" data-source="OpenAI" data-tags="coding">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-23</span>
+                        <span class="score-badge high">61%</span>
+                    </div>
+                    <h3 class="article-title">Why SWE-bench Verified no longer measures frontier coding capabilities</h3>
+                    <p class="article-summary">Why SWE-bench Verified no longer measures frontier coding capabilities. In plain English: this is about coding in AI.</p>
+                    <div class="article-tags"><span class="tag">Coding</span></div>
+                    <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-96a79383" data-source="OpenAI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-24</span>
+                        <span class="score-badge medium">59%</span>
+                    </div>
+                    <h3 class="article-title">Arvind KC appointed Chief People Officer</h3>
+                    <p class="article-summary">Arvind KC appointed Chief People Officer. In plain English: this is a fresh AI update.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://openai.com/index/arvind-kc-chief-people-officer/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
         <div class="source-section" data-source="Google AI Blog">
             <div class="source-header">
                 <h2 class="source-title">Google AI Blog</h2>
-                <span class="source-count">1 articles</span>
+                <span class="source-count">6 articles</span>
                 <button class="select-all-btn" onclick="selectAllFromSource('Google AI Blog')">Select All</button>
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-319ee5aa" data-source="Google AI Blog" data-tags="">
+                <div class="article-card" data-id="article-9cca59e6" data-source="Google AI Blog" data-tags="voice">
                     <div class="card-header">
-                        <span class="article-date">2026-01-22</span>
-                        <span class="score-badge medium">52%</span>
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">57%</span>
                     </div>
-                    <h3 class="article-title">Personal Intelligence in AI Mode in Search: Help that's uniquely yours</h3>
-                    <p class="article-summary">Screenshot of the AI Mode page with the text, "Hi Lukas what's on your mind?"</p>
+                    <h3 class="article-title">Google and the Massachusetts AI Hub are launching a new AI training initiative for the Commonwealth.</h3>
+                    <p class="article-summary">Google is partnering with the Massachusetts AI Hub to provide every Baystater with no-cost access to Google’s AI training. In plain English: this is about voice in AI.</p>
+                    <div class="article-tags"><span class="tag">Voice</span></div>
+                    <a href="https://blog.google/company-news/outreach-and-initiatives/grow-with-google/google-ai-training-massachusetts-residents/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-df84fd15" data-source="Google AI Blog" data-tags="models">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">53%</span>
+                    </div>
+                    <h3 class="article-title">Build with Nano Banana 2, our best image generation and editing model</h3>
+                    <p class="article-summary">Build with Nano Banana 2. In plain English: this is about models in AI.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://blog.google/innovation-and-ai/technology/developers-tools/build-with-nano-banana-2/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-2eb02e17" data-source="Google AI Blog" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">Get more context and understand translations more deeply with new AI-powered updates in Translate.</h3>
+                    <p class="article-summary">New alternatives, “understand” and “ask” buttons in Google Translate help you navigate the complexities of natural language. In plain English: this is about Get more context and understand translations more deeply with new AI-powered updates in Translate..</p>
                     <div class="article-tags"></div>
-                    <a href="https://blog.google/products-and-platforms/products/search/personal-intelligence-ai-mode-search/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://blog.google/products-and-platforms/products/translate/translation-context-ai-update/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-2be84f45" data-source="Google AI Blog" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">Nano Banana 2: Combining Pro capabilities with lightning-fast speed</h3>
+                    <p class="article-summary">Nano Banana 2 text with AI generated images around it. In plain English: this is about Nano Banana 2: Combining Pro capabilities with lightning-fast speed.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-c075b5e1" data-source="Google AI Blog" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-25</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">See the whole picture and find the look with Circle to Search</h3>
+                    <p class="article-summary">Google Search interface featuring AI-powered tools including an "AI Overview" that breaks down an outfit's components and a virtual "Try it on" button that visualizes apparel on diverse body types. In plain English: this is about See the whole picture and find the look with Circle to Search.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://blog.google/products-and-platforms/products/search/circle-to-search-february-2026/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-01045fd3" data-source="Google AI Blog" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-25</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">A more intelligent Android on Samsung Galaxy S26</h3>
+                    <p class="article-summary">A woman in a red turtleneck, camouflage shorts, and black boots poses against a bright red wall, while a smartphone to her right displays a Google search page with image recognition results. In plain English: this is about A more intelligent Android on Samsung Galaxy S26.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://blog.google/products-and-platforms/platforms/android/samsung-unpacked-2026/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
@@ -488,314 +629,414 @@
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-d77f68d1" data-source="TechCrunch AI" data-tags="enterprise">
+                <div class="article-card" data-id="article-548bd7cf" data-source="TechCrunch AI" data-tags="models">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">57%</span>
+                    </div>
+                    <h3 class="article-title">Users are ditching ChatGPT for Claude — here’s how to make the switch</h3>
+                    <p class="article-summary">Following controversies surrounding Chat GPT, many users are ditching the AI chatbot for Claude instead. Here's how to make the switch.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://techcrunch.com/2026/03/02/users-are-ditching-chatgpt-for-claude-heres-how-to-make-the-switch/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-610a0b22" data-source="TechCrunch AI" data-tags="enterprise,models,model_architecture">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-01</span>
                         <span class="score-badge medium">56%</span>
                     </div>
-                    <h3 class="article-title">Meta pauses teen access to AI characters ahead of new version</h3>
-                    <p class="article-summary">Meta today said that it is pausing teens' access to its AI characters globally across all its apps. The company mentioned that it is not abandoning its efforts but wants to develop an updated version of AI characters for teens.</p>
-                    <div class="article-tags"><span class="tag">enterprise</span></div>
-                    <a href="https://techcrunch.com/2026/01/23/meta-pauses-teen-access-to-ai-characters-ahead-of-new-version/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Anthropic’s Claude rises to No. 1 in the App Store following Pentagon dispute</h3>
+                    <p class="article-summary">Anthropic’s chatbot Claude seems to have benefited from the attention around the company’s fraught negotiations with the Pentagon. In plain English: this is about enterprise, models in AI.</p>
+                    <div class="article-tags"><span class="tag">Enterprise</span><span class="tag">Models</span><span class="tag">Model Architecture</span></div>
+                    <a href="https://techcrunch.com/2026/03/01/anthropics-claude-rises-to-no-2-in-the-app-store-following-pentagon-dispute/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-633a2fe2" data-source="TechCrunch AI" data-tags="models">
+                <div class="article-card" data-id="article-a8414280" data-source="TechCrunch AI" data-tags="models">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
-                        <span class="score-badge medium">55%</span>
-                    </div>
-                    <h3 class="article-title">Google Photos’ latest feature lets you meme yourself</h3>
-                    <p class="article-summary">The addition is meant to just be a fun way to explore your photos and experiment with Google's Gemini AI technology, and specifically Nano Banana.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://techcrunch.com/2026/01/23/google-photos-latest-feature-lets-you-meme-yourself/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
-                </div>
-                <div class="article-card" data-id="article-4982f5f2" data-source="TechCrunch AI" data-tags="enterprise">
-                    <div class="card-header">
-                        <span class="article-date">2026-01-25</span>
+                        <span class="article-date">2026-03-03</span>
                         <span class="score-badge medium">54%</span>
                     </div>
-                    <h3 class="article-title">This founder cracked firefighting — now he’s creating an AI gold mine</h3>
-                    <p class="article-summary">The nozzle is just the beginning – what company founder Sunny Sethi calls "the muscle on the ground.”</p>
-                    <div class="article-tags"><span class="tag">enterprise</span></div>
-                    <a href="https://techcrunch.com/2026/01/25/this-founder-cracked-firefighting-now-hes-creating-an-ai-gold-mine/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">ChatGPT uninstalls surged by 295% after DoD deal</h3>
+                    <p class="article-summary">Many consumers ditched Chat GPT's app after news of its Do D deal went live, while Claude's downloads grew. In plain English: this is about models in AI.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://techcrunch.com/2026/03/02/chatgpt-uninstalls-surged-by-295-after-dod-deal/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-58a51c2f" data-source="TechCrunch AI" data-tags="models">
+                <div class="article-card" data-id="article-fa5dfbbd" data-source="TechCrunch AI" data-tags="enterprise,infrastructure">
                     <div class="card-header">
-                        <span class="article-date">2026-01-25</span>
+                        <span class="article-date">2026-03-02</span>
                         <span class="score-badge medium">54%</span>
                     </div>
-                    <h3 class="article-title">ChatGPT is pulling answers from Elon Musk’s Grokipedia</h3>
-                    <p class="article-summary">Information from the conservative-leaning, AI-generated encyclopedia developed by Elon Musk’s xAI is beginning to appear in answers from ChatGPT.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://techcrunch.com/2026/01/25/chatgpt-is-pulling-answers-from-elon-musks-grokipedia/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">No one has a good plan for how AI companies should work with the government</h3>
+                    <p class="article-summary">As Open AI transitions from a wildly successful consumer startup into a piece of national security infrastructure, the company seems unequipped to manage its new responsibilities. In plain English: this is about enterprise, infrastructure in AI.</p>
+                    <div class="article-tags"><span class="tag">Enterprise</span><span class="tag">Infrastructure</span></div>
+                    <a href="https://techcrunch.com/2026/03/02/openai-anthropic-department-of-defense-war-hegseth-ai-companies-work-with-us-government/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-eec12141" data-source="TechCrunch AI" data-tags="models">
+                <div class="article-card" data-id="article-a39b5836" data-source="TechCrunch AI" data-tags="enterprise,roles_and_organizations">
                     <div class="card-header">
-                        <span class="article-date">2026-01-25</span>
+                        <span class="article-date">2026-03-02</span>
                         <span class="score-badge medium">54%</span>
                     </div>
-                    <h3 class="article-title">Apple will reportedly unveil its Gemini-powered Siri assistant in February</h3>
-                    <p class="article-summary">We’re about to get our first real look at the results of the recently announced AI partnership between Apple and Google.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://techcrunch.com/2026/01/25/apple-will-reportedly-unveil-its-gemini-powered-siri-assistant-in-february/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">A married founder duo’s company, 14.ai, is replacing customer support teams at startups</h3>
+                    <p class="article-summary">14.ai also launched a consumer brand to understand how much AI can handle customer support tasks. In plain English: this is about enterprise, roles and organizations in AI.</p>
+                    <div class="article-tags"><span class="tag">Enterprise</span><span class="tag">Roles And Organizations</span></div>
+                    <a href="https://techcrunch.com/2026/03/02/a-married-founder-duos-company-14-ai-is-replacing-customer-support-teams-at-startups/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-d2c16d13" data-source="TechCrunch AI" data-tags="enterprise">
+                <div class="article-card" data-id="article-aa408740" data-source="TechCrunch AI" data-tags="models">
                     <div class="card-header">
-                        <span class="article-date">2026-01-24</span>
+                        <span class="article-date">2026-03-02</span>
                         <span class="score-badge medium">54%</span>
                     </div>
-                    <h3 class="article-title">Former Googlers seek to captivate kids with an AI-powered learning app</h3>
-                    <p class="article-summary">Sparkli said that education systems often fall behind in teaching modern concepts. The company wants to teach kids about topics like skills design, financial literacy, and entrepreneurship by creating an AI-powered learning "expedition."</p>
-                    <div class="article-tags"><span class="tag">enterprise</span></div>
-                    <a href="https://techcrunch.com/2026/01/24/former-google-trio-is-building-an-interactive-ai-powered-learning-app-for-kids/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Anthropic’s Claude reports widespread outage</h3>
+                    <p class="article-summary">Anthropic's AI chatbot Claude experienced widespread service disruptions on Monday morning, with thousands of users reporting issues accessing the bot. In plain English: this is about models in AI.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://techcrunch.com/2026/03/02/anthropics-claude-reports-widespread-outage/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-4133d8d4" data-source="TechCrunch AI" data-tags="models">
+                <div class="article-card" data-id="article-e23e2e49" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-25</span>
+                        <span class="article-date">2026-03-01</span>
                         <span class="score-badge medium">53%</span>
                     </div>
-                    <h3 class="article-title">Humans& thinks coordination is the next frontier for AI, and they’re building a model to prove it</h3>
-                    <p class="article-summary">Humans&, a new startup founded by alumni of Anthropic, Meta, OpenAI, xAI, and Google DeepMind, is building the next generation of foundation models for collaboration, not chat.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://techcrunch.com/2026/01/25/humans-thinks-coordination-is-the-next-frontier-for-ai-and-theyre-building-a-model-to-prove-it/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Google looks to tackle longstanding RCS spam in India — but not alone</h3>
+                    <p class="article-summary">Google is integrating carrier-level filtering into RCS in India through a partnership with Airtel to strengthen protections against spam. In plain English: this is about Google looks to tackle longstanding RCS spam in India — but not alone.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://techcrunch.com/2026/03/01/google-looks-to-tackle-longstanding-rcs-spam-in-india-but-not-alone/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-b81148a1" data-source="TechCrunch AI" data-tags="models">
+                <div class="article-card" data-id="article-872de0e4" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-24</span>
+                        <span class="article-date">2026-03-01</span>
                         <span class="score-badge medium">53%</span>
                     </div>
-                    <h3 class="article-title">Who’s behind AMI Labs, Yann LeCun’s ‘world model’ startup</h3>
-                    <p class="article-summary">Yann LeCun's new venture, AMI Labs, has drawn intense attention since the AI scientist left Meta to found it.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">OpenAI reveals more details about its agreement with the Pentagon</h3>
+                    <p class="article-summary">By CEO Sam Altman’s own admission, Open AI’s deal with the Department of Defense was “definitely rushed,” and “the optics don’t look good.”. In plain English: this is about OpenAI reveals more details about its agreement with the Pentagon.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://techcrunch.com/2026/03/01/openai-shares-more-details-about-its-agreement-with-the-pentagon/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-65f265a0" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-261602d0" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
+                        <span class="article-date">2026-03-01</span>
                         <span class="score-badge medium">53%</span>
                     </div>
-                    <h3 class="article-title">OpenAI chief Sam Altman plans India visit as AI leaders converge in New Delhi: sources</h3>
-                    <p class="article-summary">The visit comes as New Delhi prepares to host a major AI summit expected to draw top executives from Meta, Google, and Anthropic. This will be Altman's first visit to the country in nearly a year.</p>
+                    <h3 class="article-title">The trap Anthropic built for itself</h3>
+                    <p class="article-summary">Anthropic, Open AI, Google Deep Mind, and others have long promised to govern themselves responsibly. Now, in the absence of rules, there's not a lot to protect them.</p>
                     <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/2026/01/23/openai-chief-sam-altman-plans-india-visit-as-ai-leaders-converge-in-new-delhi-sources/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://techcrunch.com/2026/02/28/the-trap-anthropic-built-for-itself/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-58426c06" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-3892416d" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-25</span>
+                        <span class="article-date">2026-03-03</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">Science fiction writers, Comic-Con say goodbye to AI</h3>
-                    <p class="article-summary">Some of the major players in science fiction and pop culture are taking firmer stances against generative AI.</p>
+                    <h3 class="article-title">Cursor has reportedly surpassed $2B in annualized revenue</h3>
+                    <p class="article-summary">The four-year-old startup saw its revenue run rate double over the past three months, according to one Bloomberg source. In plain English: this is about Cursor has reportedly surpassed $2B in annualized revenue.</p>
                     <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/2026/01/25/science-fiction-writers-comic-con-say-goodbye-to-ai/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://techcrunch.com/2026/03/02/cursor-has-reportedly-surpassed-2b-in-annualized-revenue/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-996bdf0a" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-0902e8a7" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-24</span>
+                        <span class="article-date">2026-03-02</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">Tech CEOs boast and bicker about AI at Davos</h3>
-                    <p class="article-summary">There were times at this week’s meeting of the World Economic Forum when Davos seemed transformed into a high-powered tech conference.</p>
+                    <h3 class="article-title">Tech workers urge DOD, Congress to withdraw Anthropic label as a supply-chain risk</h3>
+                    <p class="article-summary">Tech workers have signed an open letter urging the Department of Defense to withdraw its designation of Anthropic as a "supply chain risk" and instead to settle the matter quietly. In plain English: this is about Tech workers urge DOD, Congress to withdraw Anthropic label as a supply-chain risk.</p>
                     <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/2026/01/24/tech-ceos-boast-and-bicker-about-ai-at-davos/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://techcrunch.com/2026/03/02/tech-workers-urge-dod-congress-to-withdraw-anthropic-label-as-a-supply-chain-risk/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-214d18b5" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-2e4e6735" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-24</span>
+                        <span class="article-date">2026-03-01</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">A new test for AI labs: Are you even trying to make money?</h3>
-                    <p class="article-summary">It’s getting hard to tell which AI labs. are actually trying to make money. We created a rating system to help sort it out.</p>
+                    <h3 class="article-title">Investors spill what they aren’t looking for anymore in AI SaaS companies</h3>
+                    <p class="article-summary">Tech Crunch spoke with VCs to learn what investors aren't looking for in AI Saa S startups anymore. In plain English: this is about Investors spill what they aren’t looking for anymore in AI SaaS companies.</p>
                     <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/2026/01/24/a-new-test-for-ai-labs-are-you-even-trying-to-make-money/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://techcrunch.com/2026/03/01/investors-spill-what-they-arent-looking-for-anymore-in-ai-saas-companies/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-07014cd4" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-5750ca13" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-24</span>
+                        <span class="article-date">2026-03-01</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">Legal AI giant Harvey acquires Hexus as competition heats up in legal tech</h3>
-                    <p class="article-summary">Hexus founder and CEO Sakshi Pratap, who previously held engineering roles at Walmart, Oracle, and Google, tells TechCrunch that her San Francisco-based team has already joined Harvey, while the startup's India-based engineers will come onboard once Harvey establishes a Bangalore office.</p>
+                    <h3 class="article-title">SaaS in, SaaS out: Here’s what’s driving the SaaSpocalypse</h3>
+                    <p class="article-summary">What's behind the Saa Spocalypse. It simply seems a new supreme has risen.</p>
                     <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/2026/01/23/legal-ai-giant-harvey-acquires-hexus-as-competition-heats-up-in-legal-tech/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://techcrunch.com/2026/03/01/saas-in-saas-out-heres-whats-driving-the-saaspocalypse/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-4bc173cc" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-5005fe0e" data-source="TechCrunch AI" data-tags="infrastructure">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
+                        <span class="article-date">2026-02-28</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">How did Davos turn into a tech conference?</h3>
-                    <p class="article-summary">The World Economic Forum’s annual meeting in Davos felt different this year, and not just because Meta and Salesforce took over storefronts on the main promenade. AI dominated the conversation in a way that overshadowed traditional topics like climate change and global poverty, and the CEOs weren’t holding back. There was public criticism of trade...</p>
-                    <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/video/how-did-davos-turn-into-a-tech-conference/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">The billion-dollar infrastructure deals powering the AI boom</h3>
+                    <p class="article-summary">Here's everything we know about the biggest AI infrastructure projects, including major spending from Meta, Oracle, Microsoft, Google, and Open AI. In plain English: this is about infrastructure in AI.</p>
+                    <div class="article-tags"><span class="tag">Infrastructure</span></div>
+                    <a href="https://techcrunch.com/2026/02/28/billion-dollar-infrastructure-deals-ai-boom-data-centers-openai-oracle-nvidia-microsoft-google-meta/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-3a22a5be" data-source="TechCrunch AI" data-tags="">
+                <div class="article-card" data-id="article-3eb17112" data-source="TechCrunch AI" data-tags="">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
+                        <span class="article-date">2026-02-28</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">AI CEOs transformed Davos into a tech conference</h3>
-                    <p class="article-summary">The World Economic Forum’s annual meeting in Davos felt different this year, and not just because Meta and Salesforce took over storefronts on the main promenade. AI dominated the conversation in a way that overshadowed traditional topics like climate change and global poverty, and the CEOs weren’t holding back. There was public criticism of trade...</p>
+                    <h3 class="article-title">OpenAI’s Sam Altman announces Pentagon deal with ‘technical safeguards’</h3>
+                    <p class="article-summary">Open AI's CEO claims its new defense contract includes protections addressing the same issues that became a flashpoint for Anthropic. In plain English: this is about OpenAI’s Sam Altman announces Pentagon deal with ‘technical safeguards’.</p>
                     <div class="article-tags"></div>
-                    <a href="https://techcrunch.com/podcast/ai-ceos-transformed-davos-into-a-tech-conference/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://techcrunch.com/2026/02/28/openais-sam-altman-announces-pentagon-deal-with-technical-safeguards/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+            </div>
+        </div>
+        <div class="source-section" data-source="MIT Technology Review">
+            <div class="source-header">
+                <h2 class="source-title">MIT Technology Review</h2>
+                <span class="source-count">5 articles</span>
+                <button class="select-all-btn" onclick="selectAllFromSource('MIT Technology Review')">Select All</button>
+            </div>
+            <div class="articles">
+                
+                <div class="article-card" data-id="article-22b739c5" data-source="MIT Technology Review" data-tags="enterprise">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge high">63%</span>
+                    </div>
+                    <h3 class="article-title">OpenAI’s “compromise” with the Pentagon is what Anthropic feared</h3>
+                    <p class="article-summary">On February 28, Open AI announced it had reached a deal that will allow the US military to use its technologies in classified settings. CEO Sam Altman said the negotiations, which the company began pursuing only after the Pentagon’s public reprimand of Anthropic, were “definitely rushed.” In its announcements, Open AI took great pains to say that….</p>
+                    <div class="article-tags"><span class="tag">Enterprise</span></div>
+                    <a href="https://www.technologyreview.com/2026/03/02/1133850/openais-compromise-with-the-pentagon-is-what-anthropic-feared/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-f10503c4" data-source="MIT Technology Review" data-tags="enterprise,robotics,physical_ai">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-23</span>
+                        <span class="score-badge high">63%</span>
+                    </div>
+                    <h3 class="article-title">The human work behind humanoid robots is being hidden</h3>
+                    <p class="article-summary">This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here.</p>
+                    <div class="article-tags"><span class="tag">Enterprise</span><span class="tag">Robotics</span><span class="tag">physical AI</span></div>
+                    <a href="https://www.technologyreview.com/2026/02/23/1133508/the-human-work-behind-humanoid-robots-is-being-hidden/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-464b143a" data-source="MIT Technology Review" data-tags="robotics,physical_ai">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge high">61%</span>
+                    </div>
+                    <h3 class="article-title">Finding value with AI and Industry 5.0 transformation</h3>
+                    <p class="article-summary">For years, Industry 4.0 transformation has centered on the convergence of intelligent technologies like AI, cloud, the internet of things, robotics, and digital twins. Industry 5.0 marks a pivotal shift from integrating emerging technologies to orchestrating them at scale.</p>
+                    <div class="article-tags"><span class="tag">Robotics</span><span class="tag">physical AI</span></div>
+                    <a href="https://www.technologyreview.com/2026/02/26/1133707/finding-value-with-ai-and-industry-5-0-transformation/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-9e6d2f43" data-source="MIT Technology Review" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">58%</span>
+                    </div>
+                    <h3 class="article-title">I checked out one of the biggest anti-AI protests yet</h3>
+                    <p class="article-summary">Pull the plug. Pull the plug.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.technologyreview.com/2026/03/02/1133814/i-checked-out-londons-biggest-ever-anti-ai-protest/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-1c746ce8" data-source="MIT Technology Review" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge medium">58%</span>
+                    </div>
+                    <h3 class="article-title">AI is rewiring how the world’s best Go players think</h3>
+                    <p class="article-summary">Burrowed in the alleys of Hongik-dong, a hushed residential neighborhood in eastern Seoul, is a faded stone-tiled building stamped “Korea Baduk Association,” the governing body for professional Go. The game is an ancient one, with sacred stature in South Korea.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.technologyreview.com/2026/02/27/1133624/ai-is-rewiring-how-the-worlds-best-go-players-think/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
         <div class="source-section" data-source="Wired AI">
             <div class="source-header">
                 <h2 class="source-title">Wired AI</h2>
-                <span class="source-count">7 articles</span>
+                <span class="source-count">10 articles</span>
                 <button class="select-all-btn" onclick="selectAllFromSource('Wired AI')">Select All</button>
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-1215fab6" data-source="Wired AI" data-tags="agents,research">
+                <div class="article-card" data-id="article-37ee0a9a" data-source="Wired AI" data-tags="enterprise,trends">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge medium">58%</span>
+                    </div>
+                    <h3 class="article-title">OpenAI Fires an Employee for Prediction Market Insider Trading</h3>
+                    <p class="article-summary">Prediction markets like Polymarket and Kalshi are big business, and some Big Tech employees are testing boundaries by making trades based on insider knowledge. In plain English: this is about enterprise, trends in AI.</p>
+                    <div class="article-tags"><span class="tag">Enterprise</span><span class="tag">Trends</span></div>
+                    <a href="https://www.wired.com/story/openai-fires-employee-insider-trading-polymarket-kalshi/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-b8f6a61f" data-source="Wired AI" data-tags="agents">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-26</span>
                         <span class="score-badge medium">57%</span>
                     </div>
-                    <h3 class="article-title">The Math on AI Agents Doesn’t Add Up</h3>
-                    <p class="article-summary">A research paper suggests AI agents are mathematically doomed to fail. The industry doesn’t agree.</p>
-                    <div class="article-tags"><span class="tag">agents</span><span class="tag">research</span></div>
-                    <a href="https://www.wired.com/story/ai-agents-math-doesnt-add-up/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">‘Uncanny Valley’: Pentagon vs. ‘Woke’ Anthropic, Agentic vs. Mimetic, and Trump vs. State of the Union</h3>
+                    <p class="article-summary">Our hosts unpack the news of the week, starting with the ongoing feud between Anthropic and the Pentagon. Plus: All you need to know about TAT-8 and undersea cables.</p>
+                    <div class="article-tags"><span class="tag">Agents</span></div>
+                    <a href="https://www.wired.com/story/uncanny-valley-podcast-pentagon-anthropic-agentic-mimetic-trump-state-of-the-union/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-84e32d9c" data-source="Wired AI" data-tags="coding,research">
+                <div class="article-card" data-id="article-b78b9fb5" data-source="Wired AI" data-tags="agents">
                     <div class="card-header">
-                        <span class="article-date">2026-01-21</span>
+                        <span class="article-date">2026-03-03</span>
+                        <span class="score-badge medium">56%</span>
+                    </div>
+                    <h3 class="article-title">This AI Agent Is Ready to Serve, Mid-Phone Call</h3>
+                    <p class="article-summary">Deutsche Telekom, the German cell provider—which holds a majority stake in T-Mobile—is partnering with Eleven Labs to enable an AI assistant on all of its network’s calls in Germany. No app required.</p>
+                    <div class="article-tags"><span class="tag">Agents</span></div>
+                    <a href="https://www.wired.com/story/deutsche-telekom-elevenlabs-ai-phone-calls-mwc-2026/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-6be3fae7" data-source="Wired AI" data-tags="models">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-28</span>
                         <span class="score-badge medium">55%</span>
                     </div>
-                    <h3 class="article-title">The US and China Are Collaborating More Closely on AI Than You Think</h3>
-                    <p class="article-summary">WIRED analyzed more than 5,000 papers from NeurIPS using OpenAI’s Codex to understand the areas where the US and China actually work together on AI research.</p>
-                    <div class="article-tags"><span class="tag">coding</span><span class="tag">research</span></div>
-                    <a href="https://www.wired.com/story/us-china-collaboration-neurips-papers/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Anthropic Hits Back After US Military Labels It a ‘Supply Chain Risk’</h3>
+                    <p class="article-summary">Anthropic says it would be “legally unsound” for the Pentagon to blacklist its technology after talks over military use of its artificial intelligence models broke down. In plain English: this is about models in AI.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://www.wired.com/story/anthropic-supply-chain-risk-shockwaves-silicon-valley/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-566902f3" data-source="Wired AI" data-tags="models">
+                <div class="article-card" data-id="article-a0851214" data-source="Wired AI" data-tags="voice">
                     <div class="card-header">
-                        <span class="article-date">2026-01-23</span>
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge medium">54%</span>
+                    </div>
+                    <h3 class="article-title">Huxe Will Give You a Personalized, Daily Audio Summary Powered by AI</h3>
+                    <p class="article-summary">The app reads your email inbox and your meeting calendar, then gives you a short audio summary. It can help you spend less time scrolling, but of course, there are privacy drawbacks to consider.</p>
+                    <div class="article-tags"><span class="tag">Voice</span></div>
+                    <a href="https://www.wired.com/story/huxe-personalized-daily-audio-podcasts-powered-by-ai/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-b8833b7a" data-source="Wired AI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
                         <span class="score-badge medium">53%</span>
                     </div>
-                    <h3 class="article-title">‘Uncanny Valley’: Donald Trump’s Davos Drama, AI Midterms, and ChatGPT’s Last Resort</h3>
-                    <p class="article-summary">On this episode of Uncanny Valley, our hosts unpack the news from Davos, where Trump and major AI companies shared the stage at the World Economic Forum.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://www.wired.com/story/uncanny-valley-podcast-trump-davos-ice-ai-midterms-chatgpt-ads/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
-                </div>
-                <div class="article-card" data-id="article-cfb47238" data-source="Wired AI" data-tags="models">
-                    <div class="card-header">
-                        <span class="article-date">2026-01-22</span>
-                        <span class="score-badge medium">53%</span>
-                    </div>
-                    <h3 class="article-title">A Wikipedia Group Made a Guide to Detect AI Writing. Now a Plug-In Uses It to ‘Humanize’ Chatbots</h3>
-                    <p class="article-summary">The web’s best resource for spotting AI writing has ironically become a manual for AI models to hide it.</p>
-                    <div class="article-tags"><span class="tag">models</span></div>
-                    <a href="https://www.wired.com/story/wikipedia-group-made-guide-to-detect-ai-writing-now-a-plug-in-uses-it-to-humanize-chatbots/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
-                </div>
-                <div class="article-card" data-id="article-6609e498" data-source="Wired AI" data-tags="trends">
-                    <div class="card-header">
-                        <span class="article-date">2026-01-22</span>
-                        <span class="score-badge medium">53%</span>
-                    </div>
-                    <h3 class="article-title">Livestream: Welcome to the Chinese Century</h3>
-                    <p class="article-summary">Watch our livestream on China’s dominance, influence, and how it is rewriting the future.</p>
-                    <div class="article-tags"><span class="tag">trends</span></div>
-                    <a href="https://www.wired.com/story/livestream-welcome-to-the-chinese-century/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
-                </div>
-                <div class="article-card" data-id="article-55d284e9" data-source="Wired AI" data-tags="">
-                    <div class="card-header">
-                        <span class="article-date">2026-01-24</span>
-                        <span class="score-badge medium">50%</span>
-                    </div>
-                    <h3 class="article-title">Gear News of the Week: Apple’s AI Wearable and a Phone That Can Boot Android, Linux, and Windows</h3>
-                    <p class="article-summary">Plus: Asus exits the smartphone market, and Sony partners with TCL on TVs.</p>
+                    <h3 class="article-title">Trump Moves to Ban Anthropic From the US Government</h3>
+                    <p class="article-summary">President Donald Trump’s sudden order comes after the Defense Department pressured Anthropic to drop restrictions on how its AI can be used by the military. In plain English: this is about Trump Moves to Ban Anthropic From the US Government.</p>
                     <div class="article-tags"></div>
-                    <a href="https://www.wired.com/story/gear-news-of-the-week-apples-ai-wearable-and-a-phone-that-can-boot-android-linux-and-windows/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://www.wired.com/story/trump-moves-to-ban-anthropic-from-the-us-government/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-1616b46d" data-source="Wired AI" data-tags="infrastructure">
+                <div class="article-card" data-id="article-00559bbf" data-source="Wired AI" data-tags="models">
                     <div class="card-header">
-                        <span class="article-date">2026-01-21</span>
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge medium">53%</span>
+                    </div>
+                    <h3 class="article-title">Hands-On With Nano Banana 2, the Latest Version of Google’s AI Image Generator</h3>
+                    <p class="article-summary">Google’s latest image model, Nano Banana 2, is a powerful AI photo editor that punctures reality. Well, sometimes.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://www.wired.com/story/google-nano-banana-2-ai-image-generator-hands-on/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-ccba73e0" data-source="Wired AI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-03</span>
+                        <span class="score-badge medium">52%</span>
+                    </div>
+                    <h3 class="article-title">What Is That Mysterious Metallic Device US Chief Design Officer Joe Gebbia Is Using?</h3>
+                    <p class="article-summary">Gebbia was reportedly spotted at a San Francisco coffee shop using an unidentified pair of earbuds with a circular disc that looks similar to the device seen in a recent Open AI hoax ad. In plain English: this is about What Is That Mysterious Metallic Device US Chief Design Officer Joe Gebbia Is Using?.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.wired.com/story/joe-gebbia-mystery-metallic-device/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-00c020a9" data-source="Wired AI" data-tags="infrastructure">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
                         <span class="score-badge medium">50%</span>
                     </div>
-                    <h3 class="article-title">Micron Megafab Project Faces a New Hurdle as Activists Seek a Benefits Deal</h3>
-                    <p class="article-summary">Activists are demanding a way to hold the memory-chip maker accountable to its promises to protect the environment and embrace communities of color in central New York.</p>
-                    <div class="article-tags"><span class="tag">infrastructure</span></div>
-                    <a href="https://www.wired.com/story/micron-chip-fab-community-benefits-agreement/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">The Data Centers Have Arrived at the Edge of the Arctic Circle</h3>
+                    <p class="article-summary">As AI labs gorge themselves on compute, data center operators have headed north in search of cheap and plentiful energy. In plain English: this is about infrastructure in AI.</p>
+                    <div class="article-tags"><span class="tag">Infrastructure</span></div>
+                    <a href="https://www.wired.com/story/ai-supremacy-data-center-expansion-arctic-circle/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-14ffbd01" data-source="Wired AI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-27</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">Wall Street Has AI Psychosis</h3>
+                    <p class="article-summary">A “thought experiment” about the impacts of AI sent stocks tumbling earlier this week. It’s probably going to keep happening.</p>
+                    <div class="article-tags"></div>
+                    <a href="https://www.wired.com/story/wall-street-has-ai-psychosis/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
         <div class="source-section" data-source="Ars Technica AI">
             <div class="source-header">
                 <h2 class="source-title">Ars Technica AI</h2>
-                <span class="source-count">1 articles</span>
+                <span class="source-count">3 articles</span>
                 <button class="select-all-btn" onclick="selectAllFromSource('Ars Technica AI')">Select All</button>
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-3875d7d9" data-source="Ars Technica AI" data-tags="">
+                <div class="article-card" data-id="article-c9ecd5a5" data-source="Ars Technica AI" data-tags="models">
                     <div class="card-header">
-                        <span class="article-date">2026-01-22</span>
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">55%</span>
+                    </div>
+                    <h3 class="article-title">Google reveals Nano Banana 2 AI image model, coming to Gemini today</h3>
+                    <p class="article-summary">Google's new image model replaces the previous versions immediately. In plain English: this is about models in AI.</p>
+                    <div class="article-tags"><span class="tag">Models</span></div>
+                    <a href="https://arstechnica.com/ai/2026/02/google-releases-nano-banana-2-ai-image-generator-promises-pro-results-with-flash-speed/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-077e8e85" data-source="Ars Technica AI" data-tags="">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-25</span>
                         <span class="score-badge medium">53%</span>
                     </div>
-                    <h3 class="article-title">Google adds your Gmail and Photos to AI Mode to enable "Personal Intelligence"</h3>
-                    <p class="article-summary">Personal Intelligence is optional and rolling out first to AI Pro and AI Ultra subscribers.</p>
+                    <h3 class="article-title">Musk has no proof OpenAI stole xAI trade secrets, judge rules, tossing lawsuit</h3>
+                    <p class="article-summary">Even twisting an ex-employee's text to favor x AI's reading fails to sway judge. In plain English: this is about Musk has no proof OpenAI stole xAI trade secrets, judge rules, tossing lawsuit.</p>
                     <div class="article-tags"></div>
-                    <a href="https://arstechnica.com/google/2026/01/google-ai-mode-can-now-customize-responses-with-your-email-and-photos/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <a href="https://arstechnica.com/tech-policy/2026/02/judge-xai-cant-claim-openai-stole-trade-secrets-just-by-hiring-ex-staffers/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-0ef90f3d" data-source="Ars Technica AI" data-tags="infrastructure">
+                    <div class="card-header">
+                        <span class="article-date">2026-02-23</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">Data center builders thought farmers would willingly sell land, learn otherwise</h3>
+                    <p class="article-summary">Even in a fragile farm economy, million-dollar offers can't sway dedicated farmers. In plain English: this is about infrastructure in AI.</p>
+                    <div class="article-tags"><span class="tag">Infrastructure</span></div>
+                    <a href="https://arstechnica.com/tech-policy/2026/02/im-not-for-sale-farmers-refuse-to-take-millions-in-data-center-deals/" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
-        <div class="source-section" data-source="VentureBeat AI">
+        <div class="source-section" data-source="HuggingFace">
             <div class="source-header">
-                <h2 class="source-title">VentureBeat AI</h2>
-                <span class="source-count">3 articles</span>
-                <button class="select-all-btn" onclick="selectAllFromSource('VentureBeat AI')">Select All</button>
+                <h2 class="source-title">HuggingFace</h2>
+                <span class="source-count">2 articles</span>
+                <button class="select-all-btn" onclick="selectAllFromSource('HuggingFace')">Select All</button>
             </div>
             <div class="articles">
                 
-                <div class="article-card" data-id="article-ca731494" data-source="VentureBeat AI" data-tags="healthcare,enterprise,agents,models">
+                <div class="article-card" data-id="article-c40e46cb" data-source="HuggingFace" data-tags="models,open-source">
                     <div class="card-header">
-                        <span class="article-date">2026-01-16</span>
-                        <span class="score-badge high">61%</span>
+                        <span class="article-date">2026-02-24</span>
+                        <span class="score-badge high">64%</span>
                     </div>
-                    <h3 class="article-title">Listen Labs raises $69M after viral billboard hiring stunt to scale AI customer interviews</h3>
-                    <p class="article-summary">Alfred Wahlforss was running out of options. His startup, Listen Labs, needed to hire over 100 engineers, but competing against Mark Zuckerberg's $100 million offers seemed impossible. So he spent $5,000 — a fifth of his marketing budget — on a billboard in San Francisco displaying what looked like gibberish: five strings of random numbers.The...</p>
-                    <div class="article-tags"><span class="tag">healthcare</span><span class="tag">enterprise</span><span class="tag">agents</span><span class="tag">models</span></div>
-                    <a href="https://venturebeat.com/technology/listen-labs-raises-usd69m-after-viral-billboard-hiring-stunt-to-scale-ai" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Deploying Open Source Vision Language Models (VLM) on Jetson</h3>
+                    <p class="article-summary">Deploying Open Source Vision Language Models (VLM) on Jetson.</p>
+                    <div class="article-tags"><span class="tag">Models</span><span class="tag">Open-Source</span></div>
+                    <a href="https://huggingface.co/blog/nvidia/cosmos-on-jetson" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
-                <div class="article-card" data-id="article-e670024b" data-source="VentureBeat AI" data-tags="enterprise,agents,models,coding">
+                <div class="article-card" data-id="article-27a9dce8" data-source="HuggingFace" data-tags="model_architecture">
                     <div class="card-header">
-                        <span class="article-date">2026-01-22</span>
-                        <span class="score-badge high">60%</span>
+                        <span class="article-date">2026-02-26</span>
+                        <span class="score-badge medium">57%</span>
                     </div>
-                    <h3 class="article-title">Railway secures $100 million to challenge AWS with AI-native cloud infrastructure</h3>
-                    <p class="article-summary">Railway, a San Francisco-based cloud platform that has quietly amassed two million developers without spending a dollar on marketing, announced Thursday that it raised $100 million in a Series B funding round, as surging demand for artificial intelligence applications exposes the limitations of legacy cloud infrastructure.TQ Ventures led the...</p>
-                    <div class="article-tags"><span class="tag">enterprise</span><span class="tag">agents</span><span class="tag">models</span><span class="tag">coding</span></div>
-                    <a href="https://venturebeat.com/infrastructure/railway-secures-usd100-million-to-challenge-aws-with-ai-native-cloud" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
-                </div>
-                <div class="article-card" data-id="article-1bd5d5f6" data-source="VentureBeat AI" data-tags="enterprise,agents,models,coding">
-                    <div class="card-header">
-                        <span class="article-date">2026-01-19</span>
-                        <span class="score-badge high">60%</span>
-                    </div>
-                    <h3 class="article-title">Claude Code costs up to $200 a month. Goose does the same thing for free.</h3>
-                    <p class="article-summary">The artificial intelligence coding revolution comes with a catch: it's expensive.Claude Code, Anthropic's terminal-based AI agent that can write, debug, and deploy code autonomously, has captured the imagination of software developers worldwide. But its pricing — ranging from $20 to $200 per month depending on usage — has sparked a growing...</p>
-                    <div class="article-tags"><span class="tag">enterprise</span><span class="tag">agents</span><span class="tag">models</span><span class="tag">coding</span></div>
-                    <a href="https://venturebeat.com/infrastructure/claude-code-costs-up-to-usd200-a-month-goose-does-the-same-thing-for-free" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                    <h3 class="article-title">Mixture of Experts (MoEs) in Transformers</h3>
+                    <p class="article-summary">Mixture of Experts (MoEs) in Transformers.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span></div>
+                    <a href="https://huggingface.co/blog/moe-transformers" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
                 </div>
             </div>
         </div>
+        </section>
         </div>
     </div>
 
     <div class="action-bar">
         <span class="selected-count"><span id="selected-num">0</span> articles selected</span>
-        <button class="action-btn generate" id="generate-btn" onclick="showGenerateCommand()" disabled>Generate &amp; Send Newsletter</button>
+        <button class="action-btn generate" id="generate-btn" onclick="generateNewsletter()" disabled>Generate &amp; Send Newsletter</button>
     </div>
 
     <div class="modal" id="command-modal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()">&times;</button>
-            <h3 id="modal-title">Generate &amp; Send Newsletter</h3>
-            <p style="color: #aaa; margin-bottom: 16px;">Run this command to generate the newsletter and send it to subscribers:</p>
-            <div class="command-output" id="command-text"></div>
-            <p style="color: #666; font-size: 12px; margin-top: 12px;">Newsletter will be sent to: lena@gervo.ai, Thordur@gervi.ai</p>
-            <button class="action-btn" style="margin-top: 16px;" onclick="copyCommand()">Copy to Clipboard</button>
+            <h3 id="modal-title">Newsletter Status</h3>
+            <div id="modal-body">
+                <p style="color: #aaa; margin-bottom: 16px;">Processing...</p>
+            </div>
         </div>
     </div>
 
@@ -825,26 +1066,61 @@
             document.getElementById('generate-btn').disabled = count === 0;
         }
 
-        function showGenerateCommand() {
-            const ids = Array.from(approvedArticles).join(' ');
-            if (!ids) {
+        async function generateNewsletter() {
+            const ids = Array.from(approvedArticles);
+            if (ids.length === 0) {
                 alert('Select some articles first!');
                 return;
             }
-            document.getElementById('modal-title').textContent = 'Generate & Send Newsletter';
-            document.getElementById('command-text').textContent =
-                `python3 automate_newsletter.py --generate ${ids}`;
+
+            // Show loading modal
+            document.getElementById('modal-title').textContent = 'Generating Newsletter...';
+            document.getElementById('modal-body').innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 40px; margin-bottom: 16px;">⏳</div>
+                    <p style="color: #aaa;">Creating newsletter with ${ids.length} articles...</p>
+                    <p style="color: #666; font-size: 12px; margin-top: 8px;">This may take a moment</p>
+                </div>
+            `;
             document.getElementById('command-modal').classList.add('active');
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids: ids })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('modal-title').textContent = 'Newsletter Sent!';
+                    document.getElementById('modal-body').innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 50px; margin-bottom: 16px;">✅</div>
+                            <p style="color: #4caf50; font-size: 18px; margin-bottom: 12px;">${result.message}</p>
+                            <p style="color: #888;">Newsletter sent to subscribers</p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                // If server not running, show command fallback
+                document.getElementById('modal-title').textContent = 'Generate Newsletter';
+                document.getElementById('modal-body').innerHTML = `
+                    <p style="color: #f59e0b; margin-bottom: 16px;">Local server not running. Run this command instead:</p>
+                    <div class="command-output" style="background: #0a0a0a; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #10b981; word-break: break-all;">
+                        python3 automate_newsletter.py --generate ${ids.join(' ')}
+                    </div>
+                    <p style="color: #666; font-size: 12px; margin-top: 12px;">Or start the app with: python3 run_newsletter.py</p>
+                    <button class="action-btn" style="margin-top: 16px;" onclick="navigator.clipboard.writeText('python3 automate_newsletter.py --generate ${ids.join(' ')}'); this.textContent='Copied!';">Copy Command</button>
+                `;
+            }
         }
 
         function closeModal() {
             document.getElementById('command-modal').classList.remove('active');
-        }
-
-        function copyCommand() {
-            const text = document.getElementById('command-text').textContent;
-            navigator.clipboard.writeText(text);
-            alert('Copied to clipboard!');
         }
 
         // Select all articles from a source

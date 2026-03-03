@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Latest AI News - AI AI Corner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0f0f0f;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+    .site-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #222;
+    }
+    .nav-brand {
+        font-size: 20px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #4c9aff 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link {
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 0;
+        transition: color 0.2s;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-link.active { color: #4c9aff; }
+
+        .page-header { text-align: center; margin-bottom: 40px; }
+        .page-header h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
+        .page-header p { color: #888; }
+        .week-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4c9aff 0%, #a855f7 100%);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 12px;
+        }
+        .stat { text-align: center; }
+        .stat-value { font-size: 32px; font-weight: 700; color: #4c9aff; }
+        .stat-label { font-size: 14px; color: #888; text-transform: uppercase; }
+        .instructions {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 16px;
+            background: #1a2a1a;
+            border: 1px solid #2a4a2a;
+            border-radius: 8px;
+            color: #8f8;
+        }
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #888;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #2a2a2a;
+            color: #fff;
+            border-color: #4c9aff;
+        }
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+        .article-card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .article-card:hover { border-color: #555; transform: translateY(-2px); }
+        .article-card.approved {
+            border-color: #4caf50;
+            background: #1a2a1a;
+        }
+        .article-card.approved::before {
+            content: "APPROVED";
+            display: block;
+            color: #4caf50;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .article-source {
+            background: #2a2a2a;
+            color: #888;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .article-date { color: #666; font-size: 12px; }
+        .score-badge {
+            margin-left: auto;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .score-badge.high { background: #1a3a1a; color: #4caf50; }
+        .score-badge.medium { background: #3a3a1a; color: #ffc107; }
+        .score-badge.low { background: #2a2a2a; color: #888; }
+        .article-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .article-summary {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .tag {
+            background: #1a1a2e;
+            color: #4c9aff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        .article-link { color: #4c9aff; text-decoration: none; font-size: 13px; }
+        .article-link:hover { text-decoration: underline; }
+        .source-section {
+            margin-bottom: 50px;
+        }
+        .content-category {
+            margin-bottom: 60px;
+            padding-top: 10px;
+        }
+        .content-category + .content-category {
+            border-top: 1px solid #222;
+            padding-top: 40px;
+        }
+        .category-header {
+            margin: 0 0 24px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .category-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .category-count {
+            color: #888;
+            font-size: 14px;
+        }
+        .source-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #333;
+        }
+        .source-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .source-count {
+            color: #888;
+            font-size: 14px;
+        }
+        .select-all-btn {
+            margin-left: auto;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #aaa;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .select-all-btn:hover {
+            background: #3a3a3a;
+            color: #fff;
+            border-color: #4c9aff;
+        }
+        .source-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .source-btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #888;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .source-btn:hover, .source-btn.active {
+            background: #2a2a2a;
+            color: #fff;
+            border-color: #a855f7;
+        }
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1a1a1a;
+            border-top: 1px solid #333;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+        .action-bar .selected-count {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        .action-btn {
+            background: #4c9aff;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .action-btn:hover { background: #3a8aef; }
+        .action-btn.generate { background: #10b981; }
+        .action-btn.generate:hover { background: #059669; }
+        .action-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+        .command-output {
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #10b981;
+            max-width: 500px;
+            word-break: break-all;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+        }
+        .modal h3 { margin-bottom: 20px; }
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        body { padding-bottom: 100px; }
+        @media (max-width: 600px) {
+            .articles { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+        <div class="container">
+            
+    <nav class="site-nav">
+        <div class="nav-brand">AI AI Corner</div>
+        <div class="nav-links"><a href="index.html" class="nav-link">Latest News</a><a href="archive/index.html" class="nav-link">Archive</a><a href="backlog.html" class="nav-link">Demo Backlog</a><a href="research.html" class="nav-link active">Research Papers</a></div>
+    </nav>
+            <header class="page-header">
+                <div class="week-badge">Week 10 - March 2026</div>
+                <h1>Research Papers</h1>
+                <p>March 03, 2026 | Recent papers and studies from Hugging Face + arXiv</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="approved-count">0</div>
+                <div class="stat-label">Selected</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="pending-count">12</div>
+                <div class="stat-label">Available</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="total-count">12</div>
+                <div class="stat-label">Total</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            Click articles to select them. Use "Select All" to quickly pick all articles from a source.
+        </div>
+
+        <div class="source-filters">
+            <button class="source-btn active" data-source="all">All Sources</button>
+            <button class="source-btn" data-source="HuggingFace Papers">HuggingFace Papers (12)</button>
+        </div>
+
+        <div id="source-sections">
+            
+        <section class="content-category" data-category="research">
+            <div class="category-header">
+                <h2 class="category-title">Research Papers</h2>
+                <span class="category-count">12 articles</span>
+            </div>
+            
+        <div class="source-section" data-source="HuggingFace Papers">
+            <div class="source-header">
+                <h2 class="source-title">HuggingFace Papers</h2>
+                <span class="source-count">12 articles</span>
+                <button class="select-all-btn" onclick="selectAllFromSource('HuggingFace Papers')">Select All</button>
+            </div>
+            <div class="articles">
+                
+                <div class="article-card" data-id="article-be07cc7e" data-source="HuggingFace Papers" data-tags="research">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">56%</span>
+                    </div>
+                    <h3 class="article-title">Agentic Code Reasoning</h3>
+                    <p class="article-summary">Can LLM agents explore codebases and reason about code semantics without executing the code. We study this capability, which we call agentic code reasoning, and introduce semi-formal reasoning: a structured prompting methodology that requires agents to construct explicit premises, trace execution paths, and derive formal conclusions.</p>
+                    <div class="article-tags"><span class="tag">Research</span></div>
+                    <a href="https://huggingface.co/papers/2603.01896" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-95e2d674" data-source="HuggingFace Papers" data-tags="research">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">54%</span>
+                    </div>
+                    <h3 class="article-title">Recursive Think-Answer Process for LLMs and VLMs</h3>
+                    <p class="article-summary">Think-Answer reasoners such as Deep Seek-R1 have made notable progress by leveraging interpretable internal reasoning. However, despite the frequent presence of self-reflective cues like "Oops!", they remain vulnerable to output errors during single-pass inference.</p>
+                    <div class="article-tags"><span class="tag">Research</span></div>
+                    <a href="https://huggingface.co/papers/2603.02099" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-3e9bc959" data-source="HuggingFace Papers" data-tags="research">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">53%</span>
+                    </div>
+                    <h3 class="article-title">Tool Verification for Test-Time Reinforcement Learning</h3>
+                    <p class="article-summary">Test-time reinforcement learning (TTRL) has emerged as a promising paradigm for self-evolving large reasoning models (LRMs), enabling online adaptation on unlabeled test inputs via self-induced rewards through majority voting. However, a spurious yet high-frequency unverified consensus can become a biased and reinforced reward signal, leading to incorrect mode collapse.</p>
+                    <div class="article-tags"><span class="tag">Research</span></div>
+                    <a href="https://huggingface.co/papers/2603.02203" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-7ce2cfc1" data-source="HuggingFace Papers" data-tags="research">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">53%</span>
+                    </div>
+                    <h3 class="article-title">FireRed-OCR Technical Report</h3>
+                    <p class="article-summary">We present Fire Red-OCR, a systematic framework to specialize general VLMs into high-performance OCR models. Large Vision-Language Models (VLMs) have demonstrated impressive general capabilities but frequently suffer from ``structural hallucination'' when processing complex documents, limiting their utility in industrial OCR applications.</p>
+                    <div class="article-tags"><span class="tag">Research</span></div>
+                    <a href="https://huggingface.co/papers/2603.01840" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-b616af0b" data-source="HuggingFace Papers" data-tags="model_architecture">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">51%</span>
+                    </div>
+                    <h3 class="article-title">LaSER: Internalizing Explicit Reasoning into Latent Space for Dense Retrieval</h3>
+                    <p class="article-summary">LLMs have fundamentally transformed dense retrieval, upgrading backbones from discriminative encoders to generative architectures. However, a critical disconnect remains: while LLMs possess strong reasoning capabilities, current retrievers predominantly utilize them as static encoders, leaving their potential for complex reasoning unexplored.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span></div>
+                    <a href="https://huggingface.co/papers/2603.01425" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-0917cc95" data-source="HuggingFace Papers" data-tags="model_architecture">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">MMR-Life: Piecing Together Real-life Scenes for Multimodal Multi-image Reasoning</h3>
+                    <p class="article-summary">Recent progress in the reasoning capabilities of multimodal large language models (MLLMs) has empowered them to address more complex tasks such as scientific analysis and mathematical reasoning. Despite their promise, MLLMs' reasoning abilities across different scenarios in real life remain largely unexplored and lack standardized benchmarks for evaluation.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span></div>
+                    <a href="https://huggingface.co/papers/2603.02024" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-6b08d003" data-source="HuggingFace Papers" data-tags="model_architecture,roles_and_organizations">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">CoVe: Training Interactive Tool-Use Agents via Constraint-Guided Verification</h3>
+                    <p class="article-summary">Developing multi-turn interactive tool-use agents is challenging because real-world user needs are often complex and ambiguous, yet agents must execute deterministic actions to satisfy them. To address this gap, we introduce Co Ve (Constraint-Verification), a post-training data synthesis framework designed for training interactive tool-use agents while ensuring both data complexity and correctness.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span><span class="tag">Roles And Organizations</span></div>
+                    <a href="https://huggingface.co/papers/2603.01940" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-e5ad60e0" data-source="HuggingFace Papers" data-tags="model_architecture,roles_and_organizations">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">OmniLottie: Generating Vector Animations via Parameterized Lottie Tokens</h3>
+                    <p class="article-summary">Omni Lottie is a versatile framework that generates high quality vector animations from multi-modal instructions. For flexible motion and visual content control, we focus on Lottie, a light weight JSON formatting for both shapes and animation behaviors representation.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span><span class="tag">Roles And Organizations</span></div>
+                    <a href="https://huggingface.co/papers/2603.02138" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-8774a495" data-source="HuggingFace Papers" data-tags="model_architecture,roles_and_organizations">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">CharacterFlywheel: Scaling Iterative Improvement of Engaging and Steerable LLMs in Production</h3>
+                    <p class="article-summary">This report presents Character Flywheel, an iterative flywheel process for improving large language models (LLMs) in production social chat applications across Instagram, Whats App, and Messenger. Starting from LLa MA 3.1, we refined models across 15 generations using data from both internal and external real-user traffic.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span><span class="tag">Roles And Organizations</span></div>
+                    <a href="https://huggingface.co/papers/2603.01973" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-17f186c0" data-source="HuggingFace Papers" data-tags="model_architecture,roles_and_organizations">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">RubricBench: Aligning Model-Generated Rubrics with Human Standards</h3>
+                    <p class="article-summary">As Large Language Model (LLM) alignment evolves from simple completions to complex, highly sophisticated generation, Reward Models are increasingly shifting toward rubric-guided evaluation to mitigate surface-level biases. However, the community lacks a unified benchmark to assess this evaluation paradigm, as existing benchmarks lack both the discriminative complexity and the ground-truth rubric annotations required for rigorous analysis.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span><span class="tag">Roles And Organizations</span></div>
+                    <a href="https://huggingface.co/papers/2603.01562" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-472dd4e1" data-source="HuggingFace Papers" data-tags="model_architecture">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-02</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">Legal RAG Bench: an end-to-end benchmark for legal RAG</h3>
+                    <p class="article-summary">We introduce Legal RAG Bench, a benchmark and evaluation methodology for assessing the end-to-end performance of legal RAG systems. As a benchmark, Legal RAG Bench consists of 4,876 passages from the Victorian Criminal Charge Book alongside 100 complex, hand-crafted questions demanding expert knowledge of criminal law and procedure.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span></div>
+                    <a href="https://huggingface.co/papers/2603.01710" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+                <div class="article-card" data-id="article-be499a19" data-source="HuggingFace Papers" data-tags="model_architecture,roles_and_organizations">
+                    <div class="card-header">
+                        <span class="article-date">2026-03-01</span>
+                        <span class="score-badge medium">50%</span>
+                    </div>
+                    <h3 class="article-title">CHIMERA: Compact Synthetic Data for Generalizable LLM Reasoning</h3>
+                    <p class="article-summary">Large Language Models (LLMs) have recently exhibited remarkable reasoning capabilities, largely enabled by supervised fine-tuning (SFT)- and reinforcement learning (RL)-based post-training on high-quality reasoning data. However, reproducing and extending these capabilities in open and scalable settings is hindered by three fundamental data-centric challenges: (1) the cold-start problem, arising from the lack of seed datasets with detailed, long Chain-of-Thought (Co T) trajectories needed to initialize reasoning policies; (2) limited domain coverage, as most existing open-source reasoning datasets are concentrated in mathematics, with limited coverage of broader scientific disciplines; and (3) the annotation bottleneck, where the difficulty of frontier-level reasoning tasks makes reliable human annotation prohibitively expensive or infeasible.</p>
+                    <div class="article-tags"><span class="tag">Model Architecture</span><span class="tag">Roles And Organizations</span></div>
+                    <a href="https://huggingface.co/papers/2603.00889" class="article-link" target="_blank" onclick="event.stopPropagation()">Read article &rarr;</a>
+                </div>
+            </div>
+        </div>
+        </section>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <span class="selected-count"><span id="selected-num">0</span> articles selected</span>
+        <button class="action-btn generate" id="generate-btn" onclick="generateNewsletter()" disabled>Generate &amp; Send Newsletter</button>
+    </div>
+
+    <div class="modal" id="command-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modal-title">Newsletter Status</h3>
+            <div id="modal-body">
+                <p style="color: #aaa; margin-bottom: 16px;">Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const approvedArticles = new Set();
+
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const id = card.dataset.id;
+                if (approvedArticles.has(id)) {
+                    approvedArticles.delete(id);
+                    card.classList.remove('approved');
+                } else {
+                    approvedArticles.add(id);
+                    card.classList.add('approved');
+                }
+                updateStats();
+            });
+        });
+
+        function updateStats() {
+            const count = approvedArticles.size;
+            document.getElementById('approved-count').textContent = count;
+            document.getElementById('selected-num').textContent = count;
+            document.getElementById('pending-count').textContent =
+                document.querySelectorAll('.article-card').length - count;
+            document.getElementById('generate-btn').disabled = count === 0;
+        }
+
+        async function generateNewsletter() {
+            const ids = Array.from(approvedArticles);
+            if (ids.length === 0) {
+                alert('Select some articles first!');
+                return;
+            }
+
+            // Show loading modal
+            document.getElementById('modal-title').textContent = 'Generating Newsletter...';
+            document.getElementById('modal-body').innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 40px; margin-bottom: 16px;">⏳</div>
+                    <p style="color: #aaa;">Creating newsletter with ${ids.length} articles...</p>
+                    <p style="color: #666; font-size: 12px; margin-top: 8px;">This may take a moment</p>
+                </div>
+            `;
+            document.getElementById('command-modal').classList.add('active');
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids: ids })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('modal-title').textContent = 'Newsletter Sent!';
+                    document.getElementById('modal-body').innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 50px; margin-bottom: 16px;">✅</div>
+                            <p style="color: #4caf50; font-size: 18px; margin-bottom: 12px;">${result.message}</p>
+                            <p style="color: #888;">Newsletter sent to subscribers</p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                // If server not running, show command fallback
+                document.getElementById('modal-title').textContent = 'Generate Newsletter';
+                document.getElementById('modal-body').innerHTML = `
+                    <p style="color: #f59e0b; margin-bottom: 16px;">Local server not running. Run this command instead:</p>
+                    <div class="command-output" style="background: #0a0a0a; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #10b981; word-break: break-all;">
+                        python3 automate_newsletter.py --generate ${ids.join(' ')}
+                    </div>
+                    <p style="color: #666; font-size: 12px; margin-top: 12px;">Or start the app with: python3 run_newsletter.py</p>
+                    <button class="action-btn" style="margin-top: 16px;" onclick="navigator.clipboard.writeText('python3 automate_newsletter.py --generate ${ids.join(' ')}'); this.textContent='Copied!';">Copy Command</button>
+                `;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('command-modal').classList.remove('active');
+        }
+
+        // Select all articles from a source
+        function selectAllFromSource(source) {
+            document.querySelectorAll(`.article-card[data-source="${source}"]`).forEach(card => {
+                if (!approvedArticles.has(card.dataset.id)) {
+                    approvedArticles.add(card.dataset.id);
+                    card.classList.add('approved');
+                }
+            });
+            updateStats();
+        }
+
+        // Source filter functionality
+        document.querySelectorAll('.source-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.source-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const source = btn.dataset.source;
+                document.querySelectorAll('.source-section').forEach(section => {
+                    if (source === 'all') {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = section.dataset.source === source ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
