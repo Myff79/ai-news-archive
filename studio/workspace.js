@@ -131,17 +131,13 @@ function visibleArticles() {
     ).sort((a,b) => (el('sort').value === 'title' ? a.title.localeCompare(b.title) : 0) ||
         b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
-const sourceOrder = ['Anthropic', 'OpenAI', 'Google DeepMind', 'Google AI Blog',
-    'TechCrunch AI', 'MIT Technology Review', 'Wired AI', 'Ars Technica AI',
-    'HuggingFace', 'HuggingFace Papers', 'The Verge AI', 'VentureBeat AI'];
-
 function groupBySource(articles) {
     const groups = new Map();
     for (const article of articles) {
         if (!groups.has(article.source)) groups.set(article.source, []);
         groups.get(article.source).push(article);
     }
-    const names = [...new Set([...sourceOrder, ...groups.keys()])];
+    const names = [...new Set([...data.sourceOrder, ...groups.keys()])];
     return names.filter(name => groups.has(name)).map(name => [name, groups.get(name)]);
 }
 
@@ -174,6 +170,7 @@ function renderFeed() {
 
 function storyRow(a) {
     const row = node('article',undefined,'story');
+    row.id = a.id;
     const copy = node('div');
     const meta = [a.source,a.date,...a.topics.slice(0,2).map(t=>t.replaceAll('_',' '))];
     copy.append(node('div',meta.filter(Boolean).join('  ·  '),'meta'));

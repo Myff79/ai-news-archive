@@ -6,6 +6,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from agent_editions import SOURCE_ORDER, write_editions
+
 TEMPLATES = Path(__file__).parent / "studio"
 LEAD_SIZE = "34px"
 STORY_SIZE = "24px"
@@ -59,14 +61,16 @@ def build_workspace(articles, day, target):
         title, summary = editorial_text(a)
         cards.append(dict(id=a["id"], title=title, summary=summary, url=article_url(a),
                           source=a.get("source") or "Other", date=a.get("date", ""),
-                          topics=a.get("topics", []), research=a.get("source_type") == "research",
+                          topics=a.get("topics", []), source_type=a.get("source_type") or "news", research=a.get("source_type") == "research",
                           story=story_html(a), lead=story_html(a, True)))
-    data = dict(articles=cards, date=day, issue=issue_shell(day))
+    target.mkdir(exist_ok=True)
+    static_feed = write_editions(cards, day, target)
+    data = dict(articles=cards, date=day, issue=issue_shell(day), sourceOrder=SOURCE_ORDER)
     template = (TEMPLATES / "workspace.html").read_text()
     page = (template.replace("/*STUDIO_CSS*/", (TEMPLATES / "workspace.css").read_text())
             .replace("/*STUDIO_JS*/", (TEMPLATES / "workspace.js").read_text())
             .replace("/*STUDIO_DATA*/", json.dumps(data).replace("<", "\\u003c")))
-    target.mkdir(exist_ok=True)
+    page = page.replace("<!--STATIC_FEED-->", static_feed, 1).replace("<!--EDITION_DATE-->", html.escape(day), 1)
     (target / "index.html").write_text(page)
     (target / "research.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html#research"><title>Research | AI AI Corner</title><a href="index.html#research">Open research papers</a></html>')
     return str(target / "index.html")
