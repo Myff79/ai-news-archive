@@ -33,3 +33,6 @@ dialog{padding:0;border:1px solid var(--rule);border-radius:9px;width:min(860px,
 .week-art b{background:var(--paper);color:var(--ink);font-size:12px;padding:4px 7px}
 .eyebrow{color:var(--orange)}.dateline:before{background:var(--teal)}
 @media(max-width:660px){.mast{gap:10px;align-items:center}.mast h1{font-size:clamp(35px,9vw,49px)}.week-art{display:flex;width:22%;min-width:64px;min-height:75px;padding:5px}.week-art b{font-size:9px;padding:2px 4px}}
+
+.week-art[data-motif="illustration"]{background:var(--hero-image) center / cover no-repeat}
+.week-art[data-motif="illustration"]::before,.week-art[data-motif="illustration"]::after{content:none}

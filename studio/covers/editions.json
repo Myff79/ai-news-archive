@@ -1,0 +1,27 @@
+{
+  "2026-W50": {
+    "image": "chairs.webp",
+    "ink": "#364237",
+    "accent": "#ffcf65"
+  },
+  "2026-W51": {
+    "image": "sound-waves.webp",
+    "ink": "#163779",
+    "accent": "#9bd9f5"
+  },
+  "2026-W52": {
+    "image": "prism.webp",
+    "ink": "#202b2a",
+    "accent": "#e7c2eb"
+  },
+  "2026-W53": {
+    "image": "question.webp",
+    "ink": "#602e3c",
+    "accent": "#f8b5c3"
+  },
+  "2027-W01": {
+    "image": "editable-world.webp",
+    "ink": "#3e2b54",
+    "accent": "#cced99"
+  }
+}
