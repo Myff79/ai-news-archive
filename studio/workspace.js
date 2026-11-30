@@ -171,6 +171,13 @@ function renderFeed() {
 function storyRow(a) {
     const row = node('article',undefined,'story');
     row.id = a.id;
+    if (a.art) {
+        const plate = node('img', undefined, 'story-art');
+        plate.src = a.art.src;
+        plate.alt = a.art.alt;
+        plate.loading = 'lazy';
+        row.append(plate);
+    }
     const copy = node('div');
     const meta = [a.source,a.date,...a.topics.slice(0,2).map(t=>t.replaceAll('_',' '))];
     copy.append(node('div',meta.filter(Boolean).join('  ·  '),'meta'));

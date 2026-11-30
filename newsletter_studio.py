@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import shutil
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -64,6 +65,15 @@ def build_workspace(articles, day, target):
                           topics=a.get("topics", []), source_type=a.get("source_type") or "news", research=a.get("source_type") == "research",
                           story=story_html(a), lead=story_html(a, True)))
     target.mkdir(exist_ok=True)
+    art_dir = TEMPLATES / "art"
+    illustrations = json.loads((art_dir / "illustrations.json").read_text())
+    for card in cards:
+        art = illustrations.get(card["id"])
+        if art:
+            destination = target / "art" / art["file"]
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(art_dir / art["file"], destination)
+            card["art"] = {"src": "art/" + art["file"], "alt": art["alt"]}
     static_feed = write_editions(cards, day, target)
     data = dict(articles=cards, date=day, issue=issue_shell(day), sourceOrder=SOURCE_ORDER)
     template = (TEMPLATES / "workspace.html").read_text()
