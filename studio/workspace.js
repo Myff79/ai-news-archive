@@ -152,7 +152,6 @@ function renderFeed() {
     for (const [name, stories] of groupBySource(articles)) {
         const group = node('section', undefined, 'publisher');
         const heading = node('div', undefined, 'publisher-head');
-        heading.dataset.source = name;
         const title = node('h3', name);
         title.id = 'source-' + encodeURIComponent(name);
         group.setAttribute('aria-labelledby', title.id);
@@ -345,8 +344,5 @@ window.addEventListener('hashchange',()=>{filter=location.hash==='#research'?'re
 el('search').oninput=renderFeed;el('sort').onchange=renderFeed;el('source').onchange=renderFeed;
 for(const s of [...new Set(data.articles.map(a=>a.source))].sort()) el('source').add(new Option(s,s));
 el('dateline').textContent=dateFormat.format(edition);
-const thursday=new Date(edition);thursday.setUTCDate(edition.getUTCDate()+4-(edition.getUTCDay()||7));
-const week=Math.ceil(((thursday-Date.UTC(thursday.getUTCFullYear(),0,1))/86400000)/7);
-el('week').textContent='WEEK '+String(week).padStart(2,'0');
 el('deck').textContent=data.articles.length+' stories from '+(el('source').options.length-1)+' sources';
 updateDraft();

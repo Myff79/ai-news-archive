@@ -2,7 +2,6 @@
 import html
 import json
 import re
-import shutil
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -56,6 +55,29 @@ def story_count(count):
     return f"{count} {'story' if count == 1 else 'stories'}"
 
 
+def edition_cover(day):
+    published = date.fromisoformat(day)
+    # Week 49 of 2026 is the reference print. Use the same cover throughout each ISO week.
+    index = (published - date(2026, 11, 30)).days // 7
+    palettes = (
+        ("#f3bd86", "#b0c8a4", "#223f41"),  # apricot, sage, petrol
+        ("#c1cceb", "#eead99", "#383653"),  # periwinkle, coral, indigo
+        ("#e5cc89", "#a9cbd1", "#28464f"),  # ochre, ice, slate
+        ("#dabed8", "#efca98", "#54374c"),  # lilac, sand, plum
+        ("#bacdb3", "#e7b3bd", "#374c42"),  # lichen, rose, evergreen
+        ("#f2b5a9", "#bbc5ec", "#503a43"),  # salmon, sky, aubergine
+        ("#aed0ce", "#dedba5", "#26484b"),  # sea glass, straw, ink
+    )
+    ground, tint, ink = palettes[index % len(palettes)]
+    motif = ("circle", "fold", "orbit", "steps")[index % 4]
+    return {
+        "EDITION_COVER_THEME": f":root{{--orange:{ground};--plate-tint:{tint};--teal:{ink};"
+                               f"--plate-left:{13 + (index * 3) % 11}%;--plate-angle:{-12 + index % 15}deg}}",
+        "EDITION_COVER_MOTIF": motif,
+        "EDITION_WEEK": f"WEEK {published.isocalendar()[1]:02d}",
+    }
+
+
 def build_workspace(articles, day, target):
     cards = []
     for a in articles:
@@ -65,16 +87,12 @@ def build_workspace(articles, day, target):
                           topics=a.get("topics", []), source_type=a.get("source_type") or "news", research=a.get("source_type") == "research",
                           story=story_html(a), lead=story_html(a, True)))
     target.mkdir(exist_ok=True)
-    # Give the edition a cover independent of the source or story currently in view.
-    covers = ("computing-with-light.webp", "messages-in-motion.webp", "working-with-ai.webp")
-    cover = covers[(date.fromisoformat(day).isocalendar()[1] - 1) % len(covers)]
-    destination = target / "art" / cover
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(TEMPLATES / "art" / cover, destination)
     static_feed = write_editions(cards, day, target)
     data = dict(articles=cards, date=day, issue=issue_shell(day), sourceOrder=SOURCE_ORDER)
     template = (TEMPLATES / "workspace.html").read_text()
-    page = (template.replace("EDITION_COVER_FILE", cover).replace("/*STUDIO_CSS*/", (TEMPLATES / "workspace.css").read_text())
+    for token, value in edition_cover(day).items():
+        template = template.replace(token, value)
+    page = (template.replace("/*STUDIO_CSS*/", (TEMPLATES / "workspace.css").read_text())
             .replace("/*STUDIO_JS*/", (TEMPLATES / "workspace.js").read_text())
             .replace("/*STUDIO_DATA*/", json.dumps(data).replace("<", "\\u003c")))
     page = page.replace("<!--STATIC_FEED-->", static_feed, 1).replace("<!--EDITION_DATE-->", html.escape(day), 1)

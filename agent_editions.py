@@ -29,7 +29,7 @@ def write_editions(cards, day, target):
     sections = []
     for source, rows in groupby(articles, key=lambda a: a["source"]):
         markdown.extend([f"## {markdown_text(source)}", ""])
-        sections.append(f'<section class="publisher"><div class="publisher-head" data-source="{html.escape(source, quote=True)}"><h3>{html.escape(source)}</h3></div>')
+        sections.append(f'<section class="publisher"><div class="publisher-head"><h3>{html.escape(source)}</h3></div>')
         for row in rows:
             title = html.escape(row["title"])
             url = row["url"]
