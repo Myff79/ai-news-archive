@@ -20,10 +20,19 @@ dialog{padding:0;border:1px solid var(--rule);border-radius:9px;width:min(860px,
 
 .export-status:not(:empty){padding:10px 18px 0;font-size:13px;overflow-wrap:anywhere}.delivery button{overflow-wrap:anywhere;max-width:100%}
 
-.story-art{display:block;grid-column:1/-1;width:100%;aspect-ratio:4.5;object-fit:cover;margin:0 0 15px;border-radius:3px}
-.week-art{isolation:isolate;background:#f3bd86;align-items:flex-end;overflow:hidden}
-.week-art::before,.week-art::after{content:"";position:absolute;width:66%;aspect-ratio:1;z-index:-1}
-.week-art::before{left:13%;top:-28%;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 8px,#173d406e 8px 9px),repeating-linear-gradient(90deg,#b0c8a4 0 8px,#477266 8px 9px)}
-.week-art::after{right:-8%;bottom:-47%;border-radius:50% 0 0 50%;background:repeating-linear-gradient(125deg,#223f41 0 7px,#6e9087 7px 8px);transform:rotate(-12deg)}
-.week-art b{background:var(--paper);color:var(--ink);font-size:12px;padding:4px 7px}
-@media(max-width:660px){.story-art{aspect-ratio:3;object-fit:cover;margin-bottom:10px}}
+/* A single edition illustration, with smaller marks used as source dividers. */
+.week-art{display:flex;align-items:flex-end;width:30%;max-width:335px;background:var(--teal) var(--cover) center/cover no-repeat}
+.week-art b{font:11px var(--mono);color:var(--ink);background:var(--paper);padding:4px 7px}
+.publisher-head::before{content:"";flex:0 0 23px;width:23px;height:23px;border-radius:2px;background-color:var(--stock,#ead7b9);background-image:var(--ink-mark,repeating-linear-gradient(135deg,transparent 0 3px,#1e4748 3px 5px))}
+.publisher-head[data-source="Anthropic Research"]{--stock:#f6c597;--ink-mark:radial-gradient(circle at 0 100%,transparent 0 32%,#763d30 33% 47%,transparent 48% 62%,#763d30 63% 77%,transparent 78%)}
+.publisher-head[data-source="OpenAI"]{--stock:#b9cbe7;--ink-mark:repeating-linear-gradient(90deg,transparent 0 3px,#304868 3px 5px)}
+.publisher-head[data-source="Google DeepMind"]{--stock:#b5cfb7;--ink-mark:radial-gradient(circle at 50% 50%,#265a4c 0 27%,transparent 28% 44%,#265a4c 45% 53%,transparent 54%)}
+.publisher-head[data-source="Google AI Blog"]{--stock:#eac3ad;--ink-mark:repeating-linear-gradient(0deg,transparent 0 4px,#853f34 4px 6px)}
+.publisher-head[data-source="TechCrunch AI"]{--stock:#cfe2a4;--ink-mark:linear-gradient(45deg,#395a41 49%,transparent 50%)}
+.publisher-head[data-source="MIT Technology Review"]{--stock:#d5bedf;--ink-mark:repeating-linear-gradient(45deg,transparent 0 4px,#53495e 4px 6px)}
+.publisher-head[data-source="Wired AI"]{--stock:#ffc1ab;--ink-mark:repeating-conic-gradient(#643d39 0 25%,transparent 0 50%);background-size:auto}
+.publisher-head[data-source="Wired AI"]::before{background-size:12px 12px}
+.publisher-head[data-source="Ars Technica AI"]{--stock:#f2d88d;--ink-mark:radial-gradient(ellipse at 50% 100%,#806237 0 56%,transparent 57%)}
+.publisher-head[data-source="HuggingFace"]{--stock:#ead292;--ink-mark:repeating-linear-gradient(0deg,transparent 0 6px,#72603f 6px 7px),repeating-linear-gradient(90deg,transparent 0 6px,#72603f 6px 7px)}
+.publisher-head[data-source="HuggingFace Papers"]{--stock:#aecfd4;--ink-mark:linear-gradient(115deg,transparent 0 30%,#365961 31% 43%,transparent 44% 55%,#365961 56% 68%,transparent 69%)}
+@media(max-width:660px){.mast{gap:10px;align-items:center}.mast h1{font-size:clamp(35px,9vw,49px)}.week-art{display:flex;width:22%;min-width:64px;min-height:75px;padding:5px}.week-art b{font-size:9px;padding:2px 4px}.publisher-head::before{flex-basis:19px;width:19px;height:19px}}

@@ -18,7 +18,6 @@ def markdown_text(value):
 def write_editions(cards, day, target):
     """Return the visible HTML reading list and write its Markdown and JSON equivalents."""
     keys = ("id", "title", "source", "date", "summary", "topics", "source_type", "url")
-    art_by_id = {card["id"]: card["art"] for card in cards if "art" in card}
     articles = [{k: card[k] for k in keys} for card in cards]
     sources = list(dict.fromkeys([*SOURCE_ORDER, *(a["source"] for a in articles)]))
     articles.sort(key=lambda a: a["title"].casefold())
@@ -30,17 +29,14 @@ def write_editions(cards, day, target):
     sections = []
     for source, rows in groupby(articles, key=lambda a: a["source"]):
         markdown.extend([f"## {markdown_text(source)}", ""])
-        sections.append(f'<section class="publisher"><div class="publisher-head"><h3>{html.escape(source)}</h3></div>')
+        sections.append(f'<section class="publisher"><div class="publisher-head" data-source="{html.escape(source, quote=True)}"><h3>{html.escape(source)}</h3></div>')
         for row in rows:
             title = html.escape(row["title"])
             url = row["url"]
             if url:
                 title = f'<a href="{html.escape(url, quote=True)}">{title}</a>'
             meta = " · ".join(filter(None, [row["source"], row["date"], *row["topics"]]))
-            art = art_by_id.get(row["id"])
-            plate = (f'<img class="story-art" src="{html.escape(art["src"], quote=True)}" '
-                     f'alt="{html.escape(art["alt"], quote=True)}" loading="lazy">' if art else "")
-            sections.append(f'<article class="story" id="{html.escape(row["id"], quote=True)}">{plate}<div>'
+            sections.append(f'<article class="story" id="{html.escape(row["id"], quote=True)}"><div>'
                             f'<p class="meta">{html.escape(meta)}</p><h4>{title}</h4>'
                             f'<p>{html.escape(row["summary"])}</p></div></article>')
             markdown.extend([f'### {markdown_text(row["title"])}', "", markdown_text(meta), "",

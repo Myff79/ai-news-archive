@@ -65,19 +65,16 @@ def build_workspace(articles, day, target):
                           topics=a.get("topics", []), source_type=a.get("source_type") or "news", research=a.get("source_type") == "research",
                           story=story_html(a), lead=story_html(a, True)))
     target.mkdir(exist_ok=True)
-    art_dir = TEMPLATES / "art"
-    illustrations = json.loads((art_dir / "illustrations.json").read_text())
-    for card in cards:
-        art = illustrations.get(card["id"])
-        if art:
-            destination = target / "art" / art["file"]
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(art_dir / art["file"], destination)
-            card["art"] = {"src": "art/" + art["file"], "alt": art["alt"]}
+    # Give the edition a cover independent of the source or story currently in view.
+    covers = ("computing-with-light.webp", "messages-in-motion.webp", "working-with-ai.webp")
+    cover = covers[(date.fromisoformat(day).isocalendar()[1] - 1) % len(covers)]
+    destination = target / "art" / cover
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(TEMPLATES / "art" / cover, destination)
     static_feed = write_editions(cards, day, target)
     data = dict(articles=cards, date=day, issue=issue_shell(day), sourceOrder=SOURCE_ORDER)
     template = (TEMPLATES / "workspace.html").read_text()
-    page = (template.replace("/*STUDIO_CSS*/", (TEMPLATES / "workspace.css").read_text())
+    page = (template.replace("EDITION_COVER_FILE", cover).replace("/*STUDIO_CSS*/", (TEMPLATES / "workspace.css").read_text())
             .replace("/*STUDIO_JS*/", (TEMPLATES / "workspace.js").read_text())
             .replace("/*STUDIO_DATA*/", json.dumps(data).replace("<", "\\u003c")))
     page = page.replace("<!--STATIC_FEED-->", static_feed, 1).replace("<!--EDITION_DATE-->", html.escape(day), 1)
