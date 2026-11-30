@@ -227,11 +227,117 @@ function openPreview() {
 }
 el('preview').onclick=openPreview;
 el('close').onclick=()=>el('reader').close();
-el('export').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([issueHtml()],{type:'text/html;charset=utf-8'}));
-    const a=node('a'); a.href=url;a.download='ai-newsletter-'+data.date+'.html';a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-};
+function downloadIssue() {
+    const url = URL.createObjectURL(new Blob([issueHtml()], {type:'text/html;charset=utf-8'}));
+    const link = node('a');
+    link.href = url;
+    link.download = 'ai-newsletter-' + data.date + '.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function folderPreference(handle) {
+    return new Promise((resolve, reject) => {
+        const open = indexedDB.open('ai-ai-corner-newsletter-exports', 1);
+        open.onupgradeneeded = () => open.result.createObjectStore('settings');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+            const db = open.result;
+            const tx = db.transaction('settings', handle ? 'readwrite' : 'readonly');
+            const store = tx.objectStore('settings');
+            const request = handle ? store.put(handle, 'folder') : store.get('folder');
+            tx.oncomplete = () => { db.close(); resolve(request.result); };
+            tx.onabort = () => { db.close(); reject(tx.error); };
+        };
+    });
+}
+
+async function saveDatedIssue(root, day, content) {
+    const [year, month] = day.split('-');
+    const yearDir = await root.getDirectoryHandle(year, {create:true});
+    const monthDir = await yearDir.getDirectoryHandle(month, {create:true});
+    for (let version = 1; ; version++) {
+        const suffix = version === 1 ? '' : '-v' + version;
+        const filename = 'ai-newsletter-' + day + suffix + '.html';
+        const path = [root.name, year, month, filename].join('/');
+        try {
+            const existing = await monthDir.getFileHandle(filename);
+            if (await (await existing.getFile()).text() === content) return 'Already saved in ' + path;
+        } catch (error) {
+            if (error.name === 'TypeMismatchError') continue;
+            if (error.name !== 'NotFoundError') throw error;
+            const file = await monthDir.getFileHandle(filename, {create:true});
+            const stream = await file.createWritable();
+            await stream.write(content);
+            await stream.close();
+            return 'Saved in ' + path;
+        }
+    }
+}
+
+function enableFolderExports() {
+    const save = el('export');
+    save.onclick = downloadIssue;
+    if (typeof window.showDirectoryPicker !== 'function' || !window.isSecureContext) return;
+
+    let folder;
+    let busy = true;
+    let remembered = true;
+    const change = el('change-folder');
+    const download = el('plain-download');
+    download.hidden = false;
+    download.onclick = downloadIssue;
+    function updateControls() {
+        save.textContent = folder ? 'Save to ' + folder.name : 'Choose folder & save';
+        save.disabled = change.disabled = busy;
+        change.hidden = !folder;
+    }
+    async function chooseFolder() {
+        const options = {id:'ai-newsletters', mode:'readwrite', startIn:folder || 'downloads'};
+        folder = await window.showDirectoryPicker(options);
+        try {
+            await folderPreference(folder);
+            remembered = true;
+        } catch {
+            remembered = false;
+        }
+    }
+    async function handleFolderAction(changeOnly) {
+        if (busy) return;
+        busy = true;
+        updateControls();
+        const status = el('export-status');
+        status.textContent = '';
+        const content = issueHtml();
+        try {
+            if (changeOnly || !folder) await chooseFolder();
+            else if (await folder.requestPermission({mode:'readwrite'}) !== 'granted') {
+                status.textContent = 'Folder access was declined. Choose another folder or download the HTML.';
+                return;
+            }
+            if (changeOnly) status.textContent = 'Future issues will save in ' + folder.name + '.';
+            else {
+                const write = () => saveDatedIssue(folder, data.date, content);
+                status.textContent = navigator.locks
+                    ? await navigator.locks.request('ai-ai-corner-export-' + data.date, write)
+                    : await write();
+            }
+            if (!remembered) status.textContent += ' This browser can remember the folder only for this visit.';
+        } catch (error) {
+            if (error.name !== 'AbortError') status.textContent = 'Could not save to this folder. Choose a writable folder or use Download HTML.';
+        } finally {
+            busy = false;
+            updateControls();
+        }
+    }
+    save.onclick = () => handleFolderAction(false);
+    change.onclick = () => handleFolderAction(true);
+    updateControls();
+    folderPreference().then(saved => { if (saved?.kind === 'directory') folder = saved; })
+        .catch(() => {}).finally(() => { busy = false; updateControls(); });
+}
+
+enableFolderExports();
 el('bulk').onclick=()=>{selected=[...new Set([...selected,...visibleArticles().map(a=>a.id)])];updateDraft();};
 document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{filter=b.dataset.type;renderFeed();});
 window.addEventListener('hashchange',()=>{filter=location.hash==='#research'?'research':'all';renderFeed();});
