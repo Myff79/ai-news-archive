@@ -670,6 +670,38 @@
         "physical_ai"
       ],
       "source_type": "research"
+    },
+    "article-60d6f34e": {
+      "id": "article-60d6f34e",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "title": "Migrating our Messages API to Rust",
+      "date": "2026-11-25",
+      "source": "Anthropic Research",
+      "summary": "Anthropic’s engineers describe how they moved the Messages API from Python to Rust.",
+      "topics": [
+        "engineering"
+      ],
+      "tags": [
+        "research"
+      ],
+      "source_type": "research"
+    },
+    "article-ff0cf1a5": {
+      "id": "article-ff0cf1a5",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "title": "Working with AI",
+      "date": "2026-11-23",
+      "source": "Anthropic Research",
+      "summary": "Anthropic interviewed 58 enterprise customers about AI adoption. Participants described productivity gains and slower hiring, and explained how changing roles and workflows helped them put AI to use.",
+      "topics": [
+        "economics",
+        "models",
+        "roles_and_organizations"
+      ],
+      "tags": [
+        "research"
+      ],
+      "source_type": "research"
     }
   }
 }

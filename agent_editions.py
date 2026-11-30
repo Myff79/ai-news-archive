@@ -6,7 +6,7 @@ from itertools import groupby
 from urllib.parse import quote
 
 SITE_URL = "https://myff79.github.io/ai-news-archive/"
-SOURCE_ORDER = ("Anthropic", "OpenAI", "Google DeepMind", "Google AI Blog",
+SOURCE_ORDER = ("Anthropic", "Anthropic Research", "OpenAI", "Google DeepMind", "Google AI Blog",
                 "TechCrunch AI", "MIT Technology Review", "Wired AI", "Ars Technica AI",
                 "HuggingFace", "HuggingFace Papers", "The Verge AI", "VentureBeat AI")
 

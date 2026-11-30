@@ -18,6 +18,12 @@ NEWS_SOURCES = {
         "type": "company",
         "scrape": "anthropic"
     },
+    "anthropic-research": {
+        "name": "Anthropic Research",
+        "url": "https://www.anthropic.com/research",
+        "type": "research",
+        "scrape": "anthropic_research",
+    },
     "openai": {
         "name": "OpenAI",
         "url": "https://openai.com/blog",
@@ -214,6 +220,48 @@ class NewsFetcher:
         except Exception as e:
             print(f"Error: {e}")
         return articles[:10]
+
+    def scrape_anthropic_research(self, source_info):
+        """Read dated cards in the research index, excluding undated navigation and featured links."""
+        from urllib.parse import urljoin
+
+        articles = {}
+        today = datetime.now().date()
+        cutoff = today - timedelta(days=10)
+        try:
+            response = self.session.get(source_info["url"], timeout=20)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.content, "html.parser")
+            for card in soup.select("article"):
+                link = card.select_one("h3 a[href]")
+                timestamp = card.select_one("time")
+                if not link or not timestamp:
+                    continue
+                published = self._parse_date_from_text(timestamp.get_text(" ", strip=True))
+                if not published or not cutoff <= published.date() <= today:
+                    continue
+                url = urljoin(source_info["url"], link["href"])
+                if not url.startswith("https://www.anthropic.com/research/"):
+                    continue
+                title = link.get_text(" ", strip=True)
+                if not title or url in articles:
+                    continue
+                description = card.select_one("h3 + p")
+                summary = description.get_text(" ", strip=True) if description else ""
+                team = card.select_one("header p a")
+                topics = self._extract_topics(title + " " + summary)
+                if team:
+                    topic = team.get_text(" ", strip=True).lower().replace(" ", "_")
+                    if topic and topic not in topics:
+                        topics.insert(0, topic)
+                articles[url] = {
+                    "id": self._generate_id(url), "url": url, "title": title,
+                    "date": published.date().isoformat(), "source": source_info["name"],
+                    "summary": summary, "topics": topics, "tags": [source_info["type"]],
+                }
+        except requests.RequestException as exc:
+            print(f"Could not fetch Anthropic Research: {exc}")
+        return list(articles.values())
 
     def _scrape_with_playwright(self, url, timeout=60000):
         """Helper to fetch page content with Playwright."""
