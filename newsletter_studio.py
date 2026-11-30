@@ -1,0 +1,72 @@
+"""Render the standalone editorial workspace and the email it previews."""
+import html
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+TEMPLATES = Path(__file__).parent / "studio"
+LEAD_SIZE = "34px"
+STORY_SIZE = "24px"
+
+
+def editorial_text(article):
+    title = html.unescape(article.get("title") or "Untitled")
+    if article.get("source") == "OpenAI":
+        title = re.sub(r"(?<=[a-z])(Science|Security|Research|Company|Product|Safety)$", "", title)
+    summary = html.unescape(article.get("summary") or "")
+    summary = re.sub(r"^\s*[#*\s]*(?:the (?:core insight|one thing)|core insight)\b[\s*:#-]*", "", summary, flags=re.I)
+    return title.strip(), " ".join(summary.replace("**", "").split())
+
+
+def article_url(article):
+    url = article.get("url") or ""
+    return url if urlsplit(url).scheme in {"http", "https"} else ""
+
+
+def story_html(article, lead=False):
+    title, summary = editorial_text(article)
+    esc = html.escape
+    url = esc(article_url(article))
+    heading = f'<a href="{url}" style="color:#193c40;text-decoration:none">{esc(title)}</a>' if url else esc(title)
+    source = esc(article.get("source") or "Unknown source")
+    meta = f'{source} &nbsp;·&nbsp; {esc(article.get("date") or "")}'
+    link = f'<p style="margin:14px 0 0"><a href="{url}" style="color:#9d4123;font:bold 14px Arial,sans-serif">Read original article &#8599;</a></p>' if url else ""
+    return f'''<div style="padding:24px 0;border-bottom:1px solid #d8d7cb">
+<p style="margin:0 0 10px;font:bold 12px Arial,sans-serif;color:#526967">{'LEAD STORY &nbsp; / &nbsp; ' if lead else ''}{meta}</p>
+<h2 style="margin:0 0 10px;font:normal {LEAD_SIZE if lead else STORY_SIZE}/1.15 Georgia,serif">{heading}</h2>
+<p style="margin:0;font:16px/1.55 Arial,sans-serif;color:#33484a">{esc(summary)}</p>{link}</div>'''
+
+
+def issue_shell(day):
+    label = date.fromisoformat(day).strftime("%d %B %Y").lstrip("0")
+    return (TEMPLATES / "issue.html").read_text().replace("{{date}}", label)
+
+
+def render_issue(articles, day):
+    stories = "".join(story_html(a, i == 0) for i, a in enumerate(articles))
+    return issue_shell(day).replace("{{count}}", story_count(len(articles))).replace("{{stories}}", stories, 1)
+
+
+def story_count(count):
+    return f"{count} {'story' if count == 1 else 'stories'}"
+
+
+def build_workspace(articles, day, target):
+    cards = []
+    for a in articles:
+        title, summary = editorial_text(a)
+        cards.append(dict(id=a["id"], title=title, summary=summary, url=article_url(a),
+                          source=a.get("source") or "Other", date=a.get("date", ""),
+                          topics=a.get("topics", []), research=a.get("source_type") == "research",
+                          story=story_html(a), lead=story_html(a, True)))
+    data = dict(articles=cards, date=day, issue=issue_shell(day))
+    template = (TEMPLATES / "workspace.html").read_text()
+    page = (template.replace("/*STUDIO_CSS*/", (TEMPLATES / "workspace.css").read_text())
+            .replace("/*STUDIO_JS*/", (TEMPLATES / "workspace.js").read_text())
+            .replace("/*STUDIO_DATA*/", json.dumps(data).replace("<", "\\u003c")))
+    target.mkdir(exist_ok=True)
+    (target / "index.html").write_text(page)
+    (target / "research.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html#research"><title>Research | AI AI Corner</title><a href="index.html#research">Open research papers</a></html>')
+    return str(target / "index.html")
